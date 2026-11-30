@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `create-infomind-ux` 0.3.1(npm 첫 배포): 시스템 `tar` 대신 Node 표준 라이브러리(zlib)로 압축을 푼다. Windows에서 PATH 앞에 Git의 GNU tar가 있으면 `C:\…` 경로를 원격 호스트로 읽어 「Cannot connect to C: resolve failed」로 실패했다(2026-10-23 제주관광공사 시안, 2026-11-30 Git Bash에서 다시 확인). 프로젝트 폴더 밖을 가리키는 항목은 멈춘다. 의존성 설치가 실패하면 「완료」 대신 이유를 오류로 알리고 종료 코드 1로 끝낸다. 열린 PR(`fix/jto-main-feedback`)의 `ed759b2`에서 CLI 부분만 가져왔다.
+
 ## [4.1.0] - 2026-11-30
 
 4.0.0 이후 메인·랜딩 디자인을 두고 한 시안 실험(제주관광공사·한국천문연구원·한국해양과학기술원)을 묶은 릴리스다. 이 기간에 디자인 절차(컨셉 공식·방향 라운드·블록 조립·렌더 비평 관문·결함 문항·짝 비교)를 만들어 다듬었고, 운영자 실험 결과에 따라 같은 판 안에서 「메인 디자인은 자유 생성, 하네스는 바닥만」으로 정리했다(Changed 첫 항목). 아래 Added의 절차 항목은 그 과정의 기록이고, 옛 절차 전문은 `docs/archive/design-intelligence-2026-11.md`에 참고로 남는다. 함께 올린 패키지: MCP `@infomind-ux/infoux-mcp` 0.5.0(npm 첫 배포 — 4.0.0 때 올라가지 않았다), 스타터 4.1.0. `create-infomind-ux`는 0.3.0 그대로이고 npm 배포는 따로 한다.

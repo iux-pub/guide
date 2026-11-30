@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- CSS 캐스케이드 레이어 정리 — 5-objects를 `components.objects` 하위 레이어에, `container`는 `utilities` 레이어에 넣고(Tailwind 내장 `container`와 이름이 같아서), 레이어 밖에 있던 6-components 30개(블록 카탈로그 CSS 등)를 `@layer components`로 감쌌다. 레이어 밖 규칙은 선택자와 상관없이 모든 레이어를 이겨, 프로젝트가 6-components에서 바꾼 변형이 5-objects에 무시됐다(2026-10-23 제주관광공사 시안). 테스트 `css-layers.test.js`. 열린 PR(`fix/jto-main-feedback`)의 `6ca2305`를 가져와 그 뒤 생긴 블록 CSS까지 맞췄다. 플레이그라운드 41쪽을 1440·360에서 모든 요소의 계산 스타일로 견줘 반영 전과 같음을 확인했다(타이머로 움직이는 진행 막대만 다름).
+  - `.container` 좌우 여백을 `--container-gutter`로 바꿀 수 있게 했다 — utilities 레이어라 블록이 padding으로 덮어쓰지 못한다. `service-gate` 업무 판이 이 변수로 여백을 0으로 둔다.
+- 헤더 브랜드 링크 터치 하한 — `.site-header__brand`의 최소 폭을 `max(4.4rem, min-content)`로 둔다. 로고만 든 링크도 44px을 지키고, 44px만 주었을 때 플렉스의 자동 최소 폭이 사라져 긴 기관명이 메뉴에 밀려 넘치던 것을 막는다(`b0a5f90` 가져옴, 테스트 `touch-target.test.js`).
 - `create-infomind-ux` 0.3.1(npm 첫 배포): 시스템 `tar` 대신 Node 표준 라이브러리(zlib)로 압축을 푼다. Windows에서 PATH 앞에 Git의 GNU tar가 있으면 `C:\…` 경로를 원격 호스트로 읽어 「Cannot connect to C: resolve failed」로 실패했다(2026-10-23 제주관광공사 시안, 2026-11-30 Git Bash에서 다시 확인). 프로젝트 폴더 밖을 가리키는 항목은 멈춘다. 의존성 설치가 실패하면 「완료」 대신 이유를 오류로 알리고 종료 코드 1로 끝낸다. 열린 PR(`fix/jto-main-feedback`)의 `ed759b2`에서 CLI 부분만 가져왔다.
 
 ## [4.1.0] - 2026-11-30

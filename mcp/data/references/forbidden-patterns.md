@@ -326,7 +326,7 @@ R-06은 시각적 modifier(`--blue`, `--gray`)를 금지하고 의미적 이름�
 - `@import "..."` (CSS native)
 - `@theme { ... }` (Tailwind v4 토큰 정의)
 - `@apply` (Tailwind v4 component layer)
-- `@layer base, components, utilities` (Tailwind v4 cascade layer)
+- `@layer base, components, utilities` (Tailwind v4 cascade layer) — 모든 규칙을 레이어 안에 둔다. 5-objects는 `components.objects`, 프로젝트 변형은 `components`
 
 ---
 

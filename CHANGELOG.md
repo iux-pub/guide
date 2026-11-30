@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-11-30
+
+4.0.0 이후 메인·랜딩 디자인을 두고 한 시안 실험(제주관광공사·한국천문연구원·한국해양과학기술원)을 묶은 릴리스다. 이 기간에 디자인 절차(컨셉 공식·방향 라운드·블록 조립·렌더 비평 관문·결함 문항·짝 비교)를 만들어 다듬었고, 운영자 실험 결과에 따라 같은 판 안에서 「메인 디자인은 자유 생성, 하네스는 바닥만」으로 정리했다(Changed 첫 항목). 아래 Added의 절차 항목은 그 과정의 기록이고, 옛 절차 전문은 `docs/archive/design-intelligence-2026-11.md`에 참고로 남는다. 함께 올린 패키지: MCP `@infomind-ux/infoux-mcp` 0.5.0(npm 첫 배포 — 4.0.0 때 올라가지 않았다), 스타터 4.1.0. `create-infomind-ux`는 0.3.0 그대로이고 npm 배포는 따로 한다.
+
+### 업그레이드 안내 (파생 프로젝트)
+
+- BREAKING(검사): 메인 페이지가 있는 프로젝트의 `docs/design-plan.md`를 새 서식(브리프·재료·교정 기록·사람 판정 네 제목, `contracts/design-plan.md`)으로 옮긴다. 납품 검사(`npm run check:release`, CT-04)가 네 제목과 사람 판정 「승인」을 본다. 결함 문항·짝 비교 기록은 납품 조건이 아니다.
+- R-34가 납품 페이지가 그림으로 넣은 SVG도 읽는다 — 그림 안 보라·남색 계열 그라데이션은 오류다(로고·아이콘·스프라이트 제외). 스타터를 받은 뒤 `npm run check`를 돌린다.
+- 메인·랜딩은 브리프와 재료로 자유롭게 만들고 바닥 검사(check·lint·접근성·KRDS 대조·카피 사실성)에 걸린 지점만 좁게 고친다 — `references/design-intelligence.md`, MCP `get_workflow("design-page")`.
+
 ### Added
 
 - 장면 그림의 도해 층 · 일러스트 층(`design-intelligence.md` §5-10) — 직접 그린 첫 화면 장면을 「읽게 하는」 도해 층(강조색 하나, 선 두 단계, 4px 격자, 글자는 HTML)과 「보게 하는」 일러스트 층(바탕 · 중경 · 전경 세 무리, 대기 원근 · 물속 감쇠, 빛 방향 하나, 실측 형상)으로 나누고, 과학 일러스트 관례(절단면 해칭 · 치수선 끝 표시 · 축척 과장 표기), 글자 제거 시험, 렌더 후 원본 직접 수정, 한 장면 안 사진 · 그림의 결 맞추기를 적었다. 근거는 2026-11-25 공개 디자인 스킬 조사와 해양과학기술원 시안 s13 · s14 평가.
@@ -36,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- 메인·랜딩 디자인 절차를 「규칙으로 가르치기」에서 「자유 생성 + 바닥 교정」으로 바꿨다 — `references/design-intelligence.md`를 재료 확보 → 다섯 줄 브리프 → 자유 생성 → 바닥 교정(위반한 지점만 가장 좁게) → 사람 수정·판정으로 새로 썼다. 근거: 운영자 판정 견본 17건 중 통과 2건, 평가자를 통과한 안의 사람 불통과, 하네스 없는 생성보다 못한 결과(2026-11-27 운영자 실험). 컨셉 공식·방향 라운드·블록 조립 강제·렌더 비평 관문을 절차에서 뺐고(design-page·review-ui 절차, `agent-workflow.json` v4, MCP 서버 지시문), 옛 형식표·블록 카탈로그·기준 견본·결함 문항은 저장소와 MCP에 남지만 생성 맥락에 넣지 않는다. 리뷰는 디자인 선택을 결함으로 적지 않고, 표현 등급은 메인·랜딩 생성의 상한으로 쓰지 않는다(R-번호 바닥 검사는 그대로). 아래 렌더 비평 항목들은 이 정리 전의 기록이다.
 - 렌더 비평(`design-intelligence.md` §8)을 열 항목 20점 자기 채점에서 근거 있는 평가로 바꿨다. 만든 에이전트가 후한 점수를 주고 통과해도 화면은 그대로였다. 이제 계산되는 항목은 기계 검사 관문으로 돌리고, 만든 맥락을 모르는 별도 평가자가 결함 문항 D01~D16(예·아니오, 전형·심심함 문항에 무게)과 순서를 바꾼 두 번의 짝 비교를 맡으며, 고친 안은 직전 최고안을 이길 때만 채택하고, 마지막 판정은 사람이 한다.
   - 평가자 지시문 `contracts/render-critique-evaluator.md`(MCP `get_reference("render-critique-evaluator")`), 기준 견본 자리 `assets/exemplars/`와 색인 `index.json`(MCP `get_reference("exemplars")`, 스타터 동기화). 운영자 판정 세 건을 첫 견본으로 적었고 캡처는 대기다.
   - `contracts/design-plan.md` 「비평 기록」 서식과 CT-04 검사(`scripts/lib/design-plan.js`) — 평가자 분리, 기계 검사, 결함 문항, 두 번의 짝 비교, 채택, 사람 판정을 본다. 납품 검사는 사람 판정 「승인」이 없으면 실패한다. BREAKING(검사): 옛 「합계: NN/20」 기록은 받지 않고 새 서식을 안내한다.
@@ -47,7 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [4.0.0] - 2026-10-21
 
-3.4.0 이후 석 달 치 변경(아트 디렉션·아이콘 계층·KRDS 정합·안티슬롭 검사 R-23~R-50)을 한 번에 묶은 릴리스다. 함께 올린 패키지: MCP `@infomind-ux/infoux-mcp` 0.5.0, `create-infomind-ux` 0.3.0, 스타터 4.0.0(이 버전부터 가이드 릴리스 번호를 따른다).
+3.4.0 이후 석 달 치 변경(아트 디렉션·아이콘 계층·KRDS 정합·안티슬롭 검사 R-23~R-50)을 한 번에 묶은 릴리스다. 함께 올린 패키지: MCP `@infomind-ux/infoux-mcp` 0.5.0, `create-infomind-ux` 0.3.0, 스타터 4.0.0(이 버전부터 가이드 릴리스 번호를 따른다). (정정 2026-11-30: MCP 0.5.0과 `create-infomind-ux` 0.3.0은 이때 npm에 올라가지 않았다 — npm의 MCP는 0.4.0에 머물렀다. MCP 0.5.0은 4.1.0과 함께 처음 배포했다.)
 
 ### 업그레이드 안내 (파생 프로젝트)
 - BREAKING(검사): 새 error 규칙이 기존 화면을 새로 실패시킬 수 있다 — R-28 확대 차단, R-29 CSS에 없는 BEM 클래스, R-30 목적지 없는 링크, R-32 푸터 개인정보 처리방침, R-33 정지 없는 자동 전환, R-34 장식 효과, R-35 반경 1.2rem 상한, R-36 이모지 아이콘, R-37 Tailwind 기본 스케일, R-38 최소 글자, R-39 제목 구조, R-40~R-42 한국형 골격·히어로, R-43 카피 톤, R-45~R-48, R-24·R-26·R-27 확장. 스타터를 받은 뒤 `npm run check`를 돌려 위반을 고친다. 규칙 근거와 고치는 법은 MCP `get_rules`.

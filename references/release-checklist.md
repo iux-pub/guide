@@ -50,7 +50,7 @@
 - [ ] 같은 개념을 사이트 안에서 같은 말로 부르는가
 - [ ] 사용자가 조작하는 요소의 테두리에 `--color-border-control`을 썼는가
 - [ ] `art-direction.md` §9 납품 전 리뷰 체크리스트를 1회 실행했는가 — 안티패턴·섹션 리듬·등급 강등·실제 용어 정합·KRDS 대조
-- [ ] 메인·랜딩(`pageType: main`)이면 `docs/design-plan.md`가 있고, 비평 기록이 `design-intelligence.md` §8을 따랐는가 — 만든 에이전트가 아닌 별도 평가자, 기계 검사 통과, 무거운 결함 문항 「예」 0개·일반 문항 「예」 2개 이하, 순서를 바꾼 두 번의 짝 비교, 사람 판정 「승인」 (`npm run check:release`가 확인)
+- [ ] 메인·랜딩(`pageType: main`)이면 `docs/design-plan.md`에 브리프·재료·교정 기록·사람 판정 네 칸이 있고, 사람 판정이 「승인」인가 — 바닥 교정은 위반한 지점만 고쳤고 디자인을 다시 하지 않았는가(`design-intelligence.md`, `npm run check:release`가 확인)
 
 ## 6. 품질 — 필수 100%
 

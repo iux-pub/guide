@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.1] - 2026-11-30
+
+열린 PR(`fix/jto-main-feedback`, 2026-10-23 제주관광공사 시안에서 드러난 결함)을 main에 반영한 패치 릴리스다. 함께 올린 패키지: MCP `@infomind-ux/infoux-mcp` 0.5.1, `create-infomind-ux` 0.3.1(npm 첫 배포), 스타터 4.1.1.
+
+### 업그레이드 안내 (파생 프로젝트)
+
+- 프로젝트 CSS에서 `.container`의 좌우 여백을 `padding`으로 덮어쓰고 있었다면 `--container-gutter`로 바꾼다(예: `[--container-gutter:0]`). `.container`가 `utilities` 레이어로 옮겨 가, `@layer components` 안의 padding은 이기지 못한다.
+- 프로젝트 변형 규칙은 `@layer components { … }` 안에 둔다. 이제 5-objects(`components.objects`)를 이긴다. 레이어 밖에 둔 프로젝트 규칙은 예전처럼 모든 레이어를 이긴다.
+
 ### Fixed
 
 - CSS 캐스케이드 레이어 정리 — 5-objects를 `components.objects` 하위 레이어에, `container`는 `utilities` 레이어에 넣고(Tailwind 내장 `container`와 이름이 같아서), 레이어 밖에 있던 6-components 30개(블록 카탈로그 CSS 등)를 `@layer components`로 감쌌다. 레이어 밖 규칙은 선택자와 상관없이 모든 레이어를 이겨, 프로젝트가 6-components에서 바꾼 변형이 5-objects에 무시됐다(2026-10-23 제주관광공사 시안). 테스트 `css-layers.test.js`. 열린 PR(`fix/jto-main-feedback`)의 `6ca2305`를 가져와 그 뒤 생긴 블록 CSS까지 맞췄다. 플레이그라운드 41쪽을 1440·360에서 모든 요소의 계산 스타일로 견줘 반영 전과 같음을 확인했다(타이머로 움직이는 진행 막대만 다름).

@@ -46,8 +46,8 @@ module.exports = {
     standard: 'WCAG2AA',
     timeout: 30000,
     viewport: { width: 1280, height: 800 },
-    // axe-core + HTMLCS 두 룰셋 모두 검증.
-    runners: ['axe', 'htmlcs'],
+    // HTMLCS 룰셋. axe는 아래 urls에서 페이지마다 따로 돌린다(WCAG 2.2 규칙 때문).
+    runners: ['htmlcs'],
     // axe 측 ignore — 외부 라이브러리·런타임 한계 케이스
     //   label-title-only: Pagefind UI 동적 input(MutationObserver 보강 비반영)
     //   color-contrast:   HTMLCS의 G18/G145로 검증 중복. axe는 더 엄격한 nested span 케이스까지 잡지만 시각 영향 미미
@@ -62,6 +62,12 @@ module.exports = {
     }
   },
   urls: [
-    ...docPages.map(p => `file://${path.join(siteDir, p)}`)
+    ...docPages.map(p => `file://${path.join(siteDir, p)}`),
+    // axe 룰셋 + WCAG 2.2 AA. pa11y의 standard는 axe에 wcag2a·wcag21a·wcag2aa·wcag21aa 태그만 넘기므로
+    // axe-core 4.11의 wcag22aa 규칙(target-size, 2.5.8 표적 크기 최소)을 rules로 켠다.
+    // HTMLCS는 rules에 axe 규칙 이름을 받지 않아 러너를 나눴다.
+    // 2.4.11 초점 가림·2.5.7 끌기·3.2.6 일관된 도움말·3.3.7 중복 입력·3.3.8 인증은 자동 규칙이 없어
+    // references/release-checklist.md §2 수동 항목으로 본다.
+    ...docPages.map(p => ({ url: `file://${path.join(siteDir, p)}`, runners: ['axe'], rules: ['target-size'] }))
   ]
 }

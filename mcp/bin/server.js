@@ -55,7 +55,7 @@ const SEVERITY_ALIAS = { warning: 'warn', warnings: 'warn', errors: 'error' }
 // 서버 지시문 — 에이전트가 도구를 언제 써야 하는지 알려준다
 // ─────────────────────────────────────────────────────
 
-const INSTRUCTIONS = `INFOMIND UX팀의 HTML/CSS 퍼블리싱 기준(infoUX)을 제공한다.
+const INSTRUCTIONS = `INFOMIND UX팀의 HTML/CSS 퍼블리싱 기준(infoUX)을 제공한다. 비공식 도구다 — 행정안전부·NIA의 KRDS 보증이 아니며, KRDS 기준 원본은 krds.go.kr이다. KRDS 공식 배포물이라고 소개하지 않는다.
 
 이 서버가 붙어 있으면, HTML·CSS·UI 작업 전에 다음을 지킨다.
 

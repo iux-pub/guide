@@ -1,5 +1,7 @@
 # @infomind-ux/infoux-mcp
 
+> 비공식 도구다. 행정안전부·한국지능정보사회진흥원(NIA)이 만들거나 보증한 KRDS 배포물이 아니다. KRDS 기준 원본은 [krds.go.kr](https://www.krds.go.kr)이다.
+
 INFOMIND UX팀의 퍼블리싱 기준(infoUX)을 MCP로 제공한다. 팀원이 스킬 파일을 각자 복사하지 않아도, 쓰는 에이전트가 무엇이든 같은 기준을 보게 하는 배포 경로다.
 
 2026-07-29 스킬 배포 방식을 폐기하고 MCP로 일원화했다. 스킬은 Claude Code 전용인 데다 각자 `~/.claude/skills/`로 복사해야 해서 도구가 다른 팀원은 받을 수 없었다. MCP는 등록 한 줄로 끝나고 Codex·Cursor에서도 똑같이 붙는다.

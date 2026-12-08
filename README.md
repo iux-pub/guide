@@ -2,6 +2,8 @@
 
 > KRDS(범정부 UI/UX 디자인 시스템)의 품질 원칙 + INFOMIND 실무 표준의 **단일 소스**.
 > 색상 토큰 · 컴포넌트 패턴 · 마크업 스니펫 · AI 컨트랙트(infoUX MCP)를 한 저장소에서 발행한다.
+>
+> 비공식 — 행정안전부·NIA의 KRDS 보증을 받은 배포물이 아니다. KRDS 기준 원본은 [krds.go.kr](https://www.krds.go.kr)이다.
 
 ---
 

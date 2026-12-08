@@ -10,9 +10,9 @@ const ROOT = path.resolve(__dirname, '..', '..')
 const plan = ({ drop, set = {}, extra = '' } = {}) => {
   const body = {
     브리프: '기관: 한국해양과학기술원 · 해양 연구\n1순위 과업: 공지·채용·입찰 확인\n사용자: 연구자·구직자\n기준 수준: 국내 수상 공공 수준\n피할 것: 와이어프레임 같은 화면',
-    재료: '- 콘텐츠: infoux.json contentSources\n- 사진: assets/img/ieodo.jpg · 기관 제공 · 사용 허락',
+    재료: '- 콘텐츠: infoux.json contentSources\n- 사진: assets/img/ieodo.jpg · 기관 제공 · 사용 허락\n- 정보 등급: 공개 자료만',
     '교정 기록': '- R-12 — 첫 화면 표제 — 글자색 명도만 올림',
-    '사람 판정': '판정: 승인 — 운영자, 2026-11-27, 「이대로 간다」',
+    '사람 판정': '- 디자이너 수정본: design/main-v2.fig\n판정: 승인 — 운영자, 2026-11-27, 「이대로 간다」',
     ...set
   }
   return SECTIONS.filter(s => s !== drop).map(s => `## ${s}\n${body[s]}\n`).join('\n') + extra
@@ -36,6 +36,24 @@ test('칸이 빠지면 오류, 브리프·재료가 비면 오류', () => {
   assert.ok(errors(plan({ set: { 재료: '' } })).some(f => f.message.includes('재료')))
 })
 
+test('재료에 정보 등급 줄이 없거나 비면 오류', () => {
+  const noGrade = '- 콘텐츠: infoux.json contentSources\n- 사진: 이미지 자리'
+  assert.ok(errors(plan({ set: { 재료: noGrade } })).some(f => f.message.includes('정보 등급')))
+  assert.ok(errors(plan({ set: { 재료: noGrade + '\n- 정보 등급:' } })).some(f => f.message.includes('정보 등급')))
+  assert.deepEqual(errors(plan({ set: { 재료: noGrade + '\n- 정보 등급: 비공개 포함 — 발주처 승인 2026-12-01 홍보팀' } })), [])
+})
+
+test('승인에는 디자이너 수정본 줄이 있어야 한다', () => {
+  assert.ok(errors(plan({ set: { '사람 판정': '판정: 승인 — 운영자, 「좋다」' } })).some(f => f.message.includes('디자이너 수정본')))
+  // 대기 중에는 아직 수정본을 묻지 않는다
+  assert.deepEqual(checkDesignPlan(plan({ set: { '사람 판정': '판정: 대기 — 캡처 전달함' } }), { release: false }), [])
+})
+
+test('운영자·발주처 판정을 따로 적으면 마지막 줄이 납품 판정이다', () => {
+  const both = '- 디자이너 수정본: design/main-v2.fig\n판정: 승인 — 운영자, 2026-12-01, 「좋다」\n판정: 불통과 — 발주처 홍보팀, 2026-12-03, 「사진 교체」'
+  assert.ok(errors(plan({ set: { '사람 판정': both } })).some(f => f.message.includes('불통과')))
+})
+
 test('교정 기록은 비어 있어도 된다', () => {
   assert.deepEqual(errors(plan({ set: { '교정 기록': '' } })), [])
 })
@@ -49,7 +67,7 @@ test('사람 판정 — 줄이 없으면 오류, 납품에서는 「대기」도
 })
 
 test('다시 판정받으면 마지막 「판정:」 줄을 읽는다', () => {
-  const twice = '판정: 불통과 — 운영자, 「사진이 탁하다」\n판정: 승인 — 운영자, 「사진 바꾼 안으로 간다」'
+  const twice = '- 디자이너 수정본: design/main-v3.fig\n판정: 불통과 — 운영자, 「사진이 탁하다」\n판정: 승인 — 운영자, 「사진 바꾼 안으로 간다」'
   assert.deepEqual(errors(plan({ set: { '사람 판정': twice } })), [])
 })
 

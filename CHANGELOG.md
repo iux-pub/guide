@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 업그레이드 안내 (파생 프로젝트)
+
+- BREAKING(검사): 이미 「승인」을 받은 `docs/design-plan.md`도 다음 두 줄이 없으면 `npm run check:release`(CT-04)가 실패한다 — 「재료」의 `- 정보 등급: …`(N²SF 기밀 C·민감 S·공개 O, 민감이면 발주처 승인 일자·담당자), 「사람 판정」의 `- 디자이너 수정본: …`(파일·Figma 경로). 서식은 `contracts/design-plan.md`.
+
+### Added
+
+- 디자인 기록 「재료」에 정보 등급·생성 도구·제외한 자료 줄, 「사람 판정」에 비교한 안·고른 안·디자이너 수정본·보존한 중간본 줄. 운영자·발주처 판정은 사람마다 따로 적고 마지막 「판정:」 줄을 납품 판정으로 읽는다. 절차 원본(`contracts/agent-workflow.json` v5)에 정보 등급 확인 단계와 중단 조건을 더했다.
+- 접근성 검사에 WCAG 2.2 표적 크기(2.5.8, axe `target-size`)를 켰다 — pa11y의 standard는 2.1 태그만 넘겨 따로 켰고, HTMLCS가 axe 규칙 이름을 받지 않아 러너를 나눴다. 자동 규칙이 없는 2.2 항목(2.4.11·2.5.7·3.2.6·3.3.7·3.3.8)은 `references/accessibility.md` §11과 `release-checklist.md` §2 수동 항목으로 넣었다.
+- README·MCP README·MCP 지시문에 비공식 표기 — 행정안전부·NIA의 KRDS 보증이 아니며 기준 원본은 krds.go.kr.
+
+### Fixed
+
+- 옛 메인 절차(방향 라운드·렌더 비평·결함 문항)를 아직 지시하던 문구를 새 절차로 고쳤다 — `art-direction.md` §9 납품 체크리스트, `CONTRACT.md` 로드 표, `release-checklist.md` 관련, `task-contract.md` 10·11번과 스키마 설명(없어진 §9 대신 §1-3), 문서 사이트 `design/index`·`aesthetics`, MCP README `list_blocks`.
+
 ## [4.1.1] - 2026-11-30
 
 열린 PR(`fix/jto-main-feedback`, 2026-10-23 제주관광공사 시안에서 드러난 결함)을 main에 반영한 패치 릴리스다. 함께 올린 패키지: MCP `@infomind-ux/infoux-mcp` 0.5.1, `create-infomind-ux` 0.3.1(npm 첫 배포), 스타터 4.1.1.

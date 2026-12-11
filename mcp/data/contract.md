@@ -124,7 +124,7 @@
 | 작업 맥락 | 로드 |
 |-----------|------|
 | 코드 생성 전 사이트 유형 판정 | `references/project-profiles.md` |
-| 메인·랜딩(`pageType: main`) 설계 — 컨셉, 방향 라운드, 블록별 형식, 렌더 비평 | `references/design-intelligence.md` |
+| 메인·랜딩(`pageType: main`) — 재료·브리프·자유 생성·바닥 교정·사람 판정 | `references/design-intelligence.md`, 서식 `contracts/design-plan.md` |
 | 시선·클릭·피로·답답함·선호의 실증 근거와 거기서 나온 화면 기준 | `references/user-behavior.md` |
 | 한국형 메인 레시피, 서브·헤더·푸터 관행, 캐러셀 규칙, 한글 타이포 규칙 | `references/korean-web-patterns.md` |
 | 표현 등급·타이포 페어링·팔레트 프리셋·한글 조판 판단, 납품 전 리뷰 | `references/art-direction.md` |

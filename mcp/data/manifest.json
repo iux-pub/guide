@@ -5,13 +5,13 @@
     {
       "id": "accessibility",
       "file": "accessibility.md",
-      "chars": 7796,
-      "summary": "KRDS는 **WCAG 2.1 Level AA 이상 + KWCAG 2.1/2.2** 준수를 강제한다. infoUX 컨트랙트도 이를 그대로 따른다. 2.2에서 새로 생긴 항목은 §11에 모았다."
+      "chars": 7907,
+      "summary": "KRDS는 **WCAG 2.1 Level AA 이상 + KWCAG 2.1/2.2** 준수를 강제한다. infoUX 컨트랙트도 이를 그대로 따른다. WCAG 2.2에서 새로 생긴 항목은 §11에 모았다."
     },
     {
       "id": "art-direction",
       "file": "art-direction.md",
-      "chars": 15695,
+      "chars": 15666,
       "summary": "brand.json과 `--font-*` 토큰에 무엇을 넣을지, 표현 수위를 어디까지 열지 판단하는 기준. 수치 정본은 `contracts/art-direction.json`, 팔레트 hex 정본은 `tokens/presets/`이며, 이 문서의 표는 build-art-direct..."
     },
     {
@@ -23,13 +23,13 @@
     {
       "id": "design-intelligence",
       "file": "design-intelligence.md",
-      "chars": 3563,
+      "chars": 3629,
       "summary": "메인·랜딩 페이지를 만들 때 하네스가 무엇을 하고 무엇을 하지 않는지 정한다. 서브·게시판·폼·검색 결과는 이 문서가 아니라 `references/workflows/design-page.md`의 기본 절차를 따른다."
     },
     {
       "id": "design-plan",
       "file": "design-plan.md",
-      "chars": 1448,
+      "chars": 1513,
       "summary": "메인·랜딩 페이지를 만들 때 이 서식을 프로젝트의 `docs/design-plan.md`로 복사해 채운다. 절차는 `references/design-intelligence.md`가 정한다. 납품 검사(`npm run check:release`)는 메인 페이지가 있는 프로젝트에 이 ..."
     },
     {
@@ -89,7 +89,7 @@
     {
       "id": "release-checklist",
       "file": "release-checklist.md",
-      "chars": 3303,
+      "chars": 3333,
       "summary": "자동검사가 통과했다고 배포해도 되는 것은 아니다. `npm run check`는 규칙 위반을 잡을 뿐, \"이 화면이 쓸 만한가\"는 판단하지 못한다."
     },
     {
@@ -113,7 +113,7 @@
     {
       "id": "task-contract",
       "file": "task-contract.md",
-      "chars": 2072,
+      "chars": 2118,
       "summary": "UI/CSS/HTML 구현 전에 아래 판단을 먼저 확정한다. 단순 수정은 작업 응답에 짧게 선언하고, 페이지·기능 단위 작업은 이 형식의 파일을 프로젝트에 남긴다."
     },
     {
@@ -125,7 +125,7 @@
     {
       "id": "user-behavior",
       "file": "user-behavior.md",
-      "chars": 10424,
+      "chars": 10526,
       "summary": "- 수치마다 출처와 확인 등급을 붙였다. **[원문]** 은 원 글·논문 본문을 읽은 것, **[초록]** 은 초록·공식 요약만 본 것, **[2차]** 는 다른 글의 인용으로만 본 것이다."
     }
   ],
@@ -151,7 +151,7 @@
     {
       "id": "design-page",
       "file": "design-page.md",
-      "chars": 2142,
+      "chars": 2244,
       "summary": "INFOUX 기준으로 새 페이지, 화면, 랜딩, 상세, 목록, 관리자 화면을 설계하거나 구현할 때 사용. 코드 작성 전에 사이트 유형, 사용자 핵심 과업, page shell, section 패턴과 재사용 컴포넌트를 확정한다."
     },
     {

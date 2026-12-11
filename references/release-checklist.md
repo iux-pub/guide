@@ -87,6 +87,6 @@
 
 - 원칙 충돌 시 우선순위: `trade-off-rules.md`
 - 접근성 상세 기준: `accessibility.md`
-- 메인·랜딩 렌더 비평(결함 문항·짝 비교·사람 판정): `design-intelligence.md` §8
+- 메인·랜딩 바닥 교정과 사람 판정: `design-intelligence.md` §1-4·§1-5, 기록 서식 `contracts/design-plan.md`
 - 리뷰 절차: `workflows/review-ui.md` (MCP `get_workflow("review-ui")`)
 - 사이트 유형별 적용: `project-profiles.md`

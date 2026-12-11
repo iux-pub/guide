@@ -251,6 +251,6 @@
 
 ## 관련
 
-- `design-intelligence.md` — 절차와 구성 기본기, 렌더 비평
+- `design-intelligence.md` — 메인·랜딩 절차(자유 생성 → 바닥 교정 → 사람 판정). 이 문서의 §-번호 인용(§3-5·§5-x·§8-x)은 옛 판 `docs/archive/design-intelligence-2026-11.md`를 가리킨다
 - `korean-web-patterns.md` — 한국형 메인 레시피
 - `accessibility.md` — 터치 영역, 대비, 자동 전환

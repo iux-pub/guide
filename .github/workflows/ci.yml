@@ -97,7 +97,7 @@ jobs:
       - name: Eleventy 사이트 빌드
         run: npx @11ty/eleventy
 
-      - name: 접근성 검증 (pa11y-ci, KWCAG/WCAG 2.2 AA)
+      - name: 접근성 검증 (pa11y-ci, WCAG 2.1 AA + 2.2 표적 크기)
         run: |
           npx puppeteer browsers install chrome
           npx pa11y-ci --config .pa11yci.js

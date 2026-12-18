@@ -364,7 +364,7 @@ test('check-violations가 인자로 받은 그림 SVG에 R-34를 적용하고(�
   const violet = '<svg><linearGradient id="a"><stop offset="0" stop-color="#7c3aed"/></linearGradient></svg>'
   const scene = runOn({ 'scene.svg': violet })
   assert.equal(scene.status, 0, scene.stdout + scene.stderr)
-  assert.match(scene.stderr, /\[WARN\][\s\S]*?\[R-34\] 그림 자산 안 보라/)
+  assert.match(scene.stderr, /\[WARN·취향\][\s\S]*?\[R-34\] 그림 자산 안 보라/)
   const logo = runOn({ 'logo.svg': violet })
   assert.doesNotMatch(logo.stderr, /\[R-34\]/)
 })

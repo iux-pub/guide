@@ -248,6 +248,8 @@ html[data-font-scale="large"] { font-size: 75%; }   // 글자 크기 조절
 
 **심각도:** `warn` &nbsp; **검증:** check-violations.js
 
+**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.
+
 > AI가 만든 화면을 알아보게 하는 첫 서명이 보라→파랑 그라데이션, 글래스 카드, 흐린 블롭, 색 번진 그림자다(AP-3·AP-4). KRDS에는 글래스·글로우가 없고, 공공·기관 화면의 신뢰 톤과 고대비 모드를 깨뜨린다. 그라데이션은 표현 등급(infoux.json profile → contracts/profiles.json expression, 없으면 restrained)으로 판정한다 — utility·restrained는 error, expressive는 warn. 보라·남색 계열(hue 225~300°, 채도 0.25 이상, 토큰은 실제 색으로 풀어 본다)은 등급과 상관없이 error다. 사진 위 글자 대비 스크림(투명 → 검정 알파·바탕 한 색의 선형 페이드)과 가로 스크롤 힌트는 허용하고, 무채색 그라데이션(스켈레톤 반짝임)은 warn이다. background-clip:text, backdrop-filter·backdrop-*, 4px(0.4rem) 이상 블러, blur가 있는데 색이 검정 계열이 아닌 그림자(box-shadow·text-shadow·drop-shadow·shadow-[…]·그림자 모양 커스텀 속성)는 error다. spread만 있는 포커스 링(0 0 0 0.4rem var(--color-border-primary))은 그림자가 아니라 통과한다. 문서 사이트 크롬(src/styles/docs.css)은 제외한다. 그림 자산(img·picture로 넣는 독립 .svg) 안의 그라데이션은 CSS 장식과 따로 본다 — 장면의 빛·깊이·재질(하늘의 명도 변화, 물속 색 감쇠, 곡면 음영, 퇴적층)을 그릴 때만 쓰고 무엇을 그렸는지 디자인 계획에 적는다. 판·단추·글자·섹션 바탕은 그림이 아니다. 그림 안에서도 보라·남색 계열은 error다(납품 페이지가 넣은 SVG와 인자로 받은 .svg를 읽는다, 로고·아이콘·스프라이트는 뺀다). 판정 기준은 design-intelligence §5-10이다.
 
 **금지 예시**
@@ -276,6 +278,8 @@ focus-visible:shadow-[0_0_0_0.4rem_var(--color-border-primary)]   // spread만 �
 ## R-35 — 모양(취향 — 알리기만 한다) — KRDS 반경 상한 1.2rem을 넘는 반경, 지정 블록·정사각 원형 밖의 완전 원형, 2.4rem 넘는 그림자 blur
 
 **심각도:** `warn` &nbsp; **검증:** check-violations.js
+
+**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.
 
 > KRDS Shape는 반경 2~12px(Xlarge 12px)이고 Elevation은 검정 알파 3단계(Level-3 blur 24px)다. 22~24px 둥근 카드와 알약 버튼은 AI 슬롭 서명이다. CSS 선언(border-radius·border-*-radius), @apply·class의 rounded-[N]·rounded(-방향)-full·[border-radius:N]을 본다(scripts/lib/shape-motion.js). 1.2rem 넘는 반경은 오류. 완전 원형(rounded-full·50% 이상·100rem 이상)은 contracts/art-direction.json shape.pillBlocks(switch·avatar) 블록과 정사각 원형(같은 블록·class에 w-[x]=h-[x]·size-[x]·aspect-square·aspect-ratio:1)만 통과하고 그 밖은 오류다 — 배지 점(badge--dot)·아이콘 원은 정사각이라 통과, tag·chip·pagination·progress·버튼은 KRDS가 비원형 반경을 정해 오류다. 허용 블록 안의 2rem 이상(switch 100px)은 원형 의도로 본다. box-shadow·shadow-[…]의 blur가 2.4rem을 넘으면 경고다. 이름 스케일(rounded-lg 등)은 R-01 경고가 본다.
 
@@ -376,6 +380,8 @@ body { @apply text-[1.5rem]; }   // body 15px
 ## R-49 — 공공·관리자 화면의 섹션 세로 여백은 밀도 프리셋의 1.5배를 넘지 않는다(경고)
 
 **심각도:** `warn` &nbsp; **검증:** check-violations.js
+
+**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.
 
 > 과한 섹션 여백으로 '고급스러움'을 만드는 것은 해외 랜딩 문법이고, 한국 공공·업무 화면은 정보 밀도가 우선이다. infoux.json profile이 public-service·public-institution·cms-admin일 때 profiles.json density 프리셋(여유 PC 8rem·모바일 4rem, 고밀도 PC 4rem·모바일 2.4rem)을 기준으로, section 요소·.section·.section--{archetype}의 세로 여백(py·pt·pb·p-[N], Tailwind 기본 py-N, padding·padding-top/bottom/block)이 기준의 1.5배를 넘으면 경고다(scripts/lib/layout-rules.js). 접두 없음·mobile:·tablet:·@media 1024 미만은 모바일 기준, laptop:·pc:·@media 1024 이상은 PC 기준이다. 일반사이트·커머스(표현형)와 프로필 없는 저장소는 보지 않는다. clamp()·var()·margin·부모 gap·내부 오브젝트 여백은 잡지 못하므로 견본 페이지 렌더 채점으로 보완한다.
 

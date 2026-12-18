@@ -5,7 +5,7 @@
 // 2026-12 — 디자인을 규칙으로 가르치려다 결과가 굳은 뒤(references/design-intelligence.md §0) 정한 구분이다.
 // 목록은 rules.json의 tier: 'taste'와 같아야 한다(__tests__/rule-tier.test.js).
 
-const TASTE_RULES = new Set(['R-25', 'R-34', 'R-35', 'R-36', 'R-42', 'R-43'])
+const TASTE_RULES = new Set(['R-25', 'R-34', 'R-35', 'R-36', 'R-42', 'R-43', 'R-44', 'R-49', 'R-51'])
 
 // 메시지 머리의 「[R-25] …」 또는 검사기가 따로 넘긴 규칙 id. 「[R-23·R-43]」처럼 묶인 머리는 읽지 않는다
 function ruleOf(message, rule) {

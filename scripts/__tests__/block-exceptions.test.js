@@ -224,7 +224,7 @@ test('검사기 — 블록 파일 안이라도 등록되지 않은 위반은 알
     fs.appendFileSync(path.join(styles, 'scene-header.css'), '\n.scene-header__chip {\n  @apply rounded-[99rem];\n}\n')
   })
   assert.equal(status, 0, out)
-  assert.match(out, /\[WARN\]\s+src[\\/]styles[\\/]6-components[\\/]scene-header\.css:\d+\n\s+\[R-35\] 반경 99rem/)
+  assert.match(out, /\[WARN·취향\]\s+src[\\/]styles[\\/]6-components[\\/]scene-header\.css:\d+\n\s+\[R-35\] 반경 99rem/)
   assert.match(out, /블록 예외 4건 적용/)
 })
 

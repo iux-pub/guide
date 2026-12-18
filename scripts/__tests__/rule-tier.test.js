@@ -68,6 +68,10 @@ test('검사기 — 납품 메인에 그라데이션 글자·글래스·알약 �
     const { status, out } = runBoth(dir)
     assert.equal(status, 0, out)
     for (const id of ['R-34', 'R-35', 'R-25']) assert.match(out, new RegExp(`\\[${id}\\]`), `${id} 경고가 보여야 한다\n${out}`)
+    // 색이 아니라 글자로 갈린다 — 훅 출력에서 오류 옆에 있어도 사람이 볼 것으로 읽힌다
+    assert.match(out, /\[WARN·취향\]/)
+    assert.match(out, /\[WARN·취향 R-25\]/)
+    assert.doesNotMatch(out, /\[ERROR/)
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
@@ -78,7 +82,8 @@ test('검사기 — 같은 페이지에 alt 없는 이미지가 있으면 막는
   try {
     const { status, out } = runBoth(dir)
     assert.equal(status, 2, out)
-    assert.match(out, /\[R-09\]/)
+    assert.match(out, /\[ERROR\][\s\S]*?\[R-09\]/)
+    assert.match(out, /\[WARN·취향/, '오류와 함께 나와도 취향 경고는 표시가 붙는다')
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }

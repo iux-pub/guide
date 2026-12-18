@@ -76,7 +76,8 @@ const INSTRUCTIONS = `INFOMIND UX팀의 HTML/CSS 퍼블리싱 기준(infoUX)을 
    카탈로그에도 없으면 UX팀에 요청한다 (R-27). 세트에 없는 아이콘을 SVG로 직접 넣지 않는다.
    장식용은 aria-hidden, 의미를 담으면 role="img"+aria-label을 붙인다.
 5. 규칙 ${RULE_RANGE}은 get_rules로 확인한다. 오류 규칙은 정답이 있는 것(접근성·법령·KRDS 필수·빌드)이라 고친다.
-   경고 규칙은 사람이 판단할 것(섹션 구성·장식·모양·카피 톤)이라 알리기만 하고 작업·납품을 막지 않는다.
+   경고 규칙은 작업·납품을 막지 않는다. 그중 취향 규칙(tier taste — 섹션 구성·장식·모양·카피 톤)은 사람이 판단할 것이라
+   알리기만 하고, 메인·랜딩에서는 고치지 않는다.
 6. 간격·크기·타이포 스케일·반경은 토큰이 아니라 rem 임의값(p-[1.6rem])으로 쓴다 — 루트가 62.5%라 Tailwind 기본 스케일(p-4·text-sm)은 37.5% 작게 렌더된다(R-37). 모션·z-index는 CSS 값이나 Tailwind 임의값(duration-[200ms], z-[1050])으로 쓴다.
 7. 원칙이 충돌하면 get_reference("trade-off-rules")의 우선순위를 따른다. 접근성이 1순위다.
    화면을 마무리했으면 get_reference("release-checklist")로 점검한다 — 접근성·과업 흐름·품질은
@@ -678,6 +679,8 @@ function getRules({ id, category, severity } = {}) {
   for (const rule of found) {
     lines.push(`## ${rule.id} — ${rule.summary}`)
     lines.push(`- 심각도: ${normalizeSeverity(rule.severity)} / 분류: ${rule.category}`)
+    // 취향 규칙은 근거 문장에 옛 「오류」 표기가 남아 있어도 막지 않는다 — 등급을 먼저 보인다
+    if (rule.tier === 'taste') lines.push('- 등급: 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·납품을 막지 않는다(아래 근거의 「오류」는 검출 기준의 구분이다)')
     if (rule.enforcement?.length) lines.push(`- 검사: ${rule.enforcement.join(', ')}`)
     if (rule.rationale) lines.push(`- 이유: ${rule.rationale}`)
     if (rule.bad) lines.push('', '위반:', '```', examplesText(rule.bad), '```')

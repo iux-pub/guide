@@ -3,7 +3,7 @@
     "version": "2.0",
     "description": "인포마인드 UX팀 코딩 규칙 — 소스 진실. scripts/build-rules.js가 AGENTS.md 규칙 목록과 site/conventions/ 페이지를 여기서 생성한다. KRDS+Tailwind v4 기준 (2.0).",
     "blockExceptions": "블록 카탈로그(src/blocks)에 등록된 블록의 스타일·마크업에 한해, contracts/block-exceptions.json에 「파일 + 규칙 + 선택자 + 값」이 모두 맞게 적힌 위반만 검사기가 통과시킨다(scripts/lib/block-exceptions.js). 정본은 각 block.json의 exceptions이고 계약 파일은 npm run build:blocks가 만든다. 적용 건수는 check-violations.js·check-html-structure.js 출력에 한 줄로 나온다. 그 밖의 파일과, 등록되지 않은 선택자·값의 위반은 그대로 잡는다. 프로젝트가 계약 파일이나 블록 스타일을 고쳐 예외를 넓히지 않는다.",
-    "tiers": "tier는 규칙의 등급이다. floor(바닥)는 접근성·법령·KRDS 필수·빌드를 깨는 것으로, 오류로 막는다. taste(취향)는 섹션 구성·장식·모양·카피 톤처럼 사람이 판단할 것으로, 검사기가 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다(scripts/lib/rule-tier.js). floor 규칙 안에서도 판단에 속하는 세부 검사는 경고다 — 요약에 「알리기만 한다」고 적는다."
+    "tiers": "tier는 규칙의 등급이다. floor(바닥)는 접근성·법령·KRDS 필수·빌드와 코드 규약이다 — 심각도가 error면 검사기가 막고, warn이면 알리되 고치기를 권한다. taste(취향)는 섹션 구성·장식·모양·카피 톤처럼 사람이 판단할 것이다 — 모두 warn이고, 검사기가 「취향」 표시를 붙여 알리기만 하며 작업·커밋·납품을 막지 않는다(scripts/lib/rule-tier.js). floor 규칙 안에서도 판단에 속하는 세부 검사는 경고다 — 요약에 「알리기만 한다」고 적는다."
   },
   "categories": [
     {
@@ -1701,7 +1701,7 @@
       "category": "html",
       "summary": "근거 없는 최상급·공공 화면의 성과 홍보 어조·대비 구문 표어와 해요체·경어 혼용을 경고한다",
       "severity": "warn",
-      "tier": "floor",
+      "tier": "taste",
       "enforcement": [
         "check-violations.js"
       ],
@@ -1873,7 +1873,7 @@
       "category": "css",
       "summary": "공공·관리자 화면의 섹션 세로 여백은 밀도 프리셋의 1.5배를 넘지 않는다(경고)",
       "severity": "warn",
-      "tier": "floor",
+      "tier": "taste",
       "enforcement": [
         "check-violations.js"
       ],
@@ -1933,7 +1933,7 @@
       "category": "html",
       "summary": "템플릿 장식 서명 — 제목 위 eyebrow, 순서가 아닌 01·02 장식 번호, 모든 섹션 등장 효과, 색 있는 굵은 옆선, 아이콘 타일 바로가기 반복은 경고",
       "severity": "warn",
-      "tier": "floor",
+      "tier": "taste",
       "enforcement": [
         "check-html-structure.js",
         "check-violations.js"

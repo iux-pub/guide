@@ -104,7 +104,7 @@ test('infoux.json pages는 기본 범위에 더한다 — 루트 index.html도 �
   const result = runChecker(dir, 'check-html-structure.js')
   assert.equal(result.status, 2)
   assert.match(result.stderr, /public[\\/]notice[\\/]index\.html/)
-  assert.match(result.stderr, /\[R-15\]\S* index\.html:/) // 색 코드가 끼어도 루트 파일 줄을 찾는다
+  assert.match(result.stderr, /\[ERROR R-15\]\S* index\.html:/) // 색 코드가 끼어도 루트 파일 줄을 찾는다
 })
 
 test('pages: []로 페이지 검사를 끌 수 없다', () => {
@@ -126,13 +126,13 @@ test("글롭 표기 정규화 — './', 역슬래시, 끝의 '/'", () => {
 test('infoux.json pages — 루트 밖·지원하지 않는 문법은 HX-06 오류, 맞는 파일이 없는 글롭은 경고', () => {
   const outside = runChecker(makeProject({ 'infoux.json': JSON.stringify({ pages: ['../other/*.html'] }), 'index.html': GOOD_PAGE }), 'check-html-structure.js')
   assert.equal(outside.status, 2)
-  assert.match(outside.stderr, /\[HX-06\][\s\S]*\.\.\/other/)
+  assert.match(outside.stderr, /\[ERROR HX-06\][\s\S]*\.\.\/other/)
   const brace = runChecker(makeProject({ 'infoux.json': JSON.stringify({ pages: ['{a,b}/*.html'] }), 'index.html': GOOD_PAGE }), 'check-html-structure.js')
   assert.equal(brace.status, 2)
-  assert.match(brace.stderr, /\[HX-06\][\s\S]*지원하지 않는 글롭/)
+  assert.match(brace.stderr, /\[ERROR HX-06\][\s\S]*지원하지 않는 글롭/)
   const typo = runChecker(makeProject({ 'infoux.json': JSON.stringify({ pages: ['pubilc/**/*.html'] }), 'index.html': GOOD_PAGE }), 'check-html-structure.js')
   assert.equal(typo.status, 0, typo.stderr)
-  assert.match(typo.stderr, /\[HX-06\][\s\S]*pubilc/)
+  assert.match(typo.stderr, /\[WARN HX-06\][\s\S]*pubilc/)
 })
 
 test('BOM이 붙은 infoux.json도 읽는다', () => {

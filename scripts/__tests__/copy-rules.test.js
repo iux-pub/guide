@@ -593,7 +593,7 @@ test('검사기: 납품 페이지(pages/**)의 자리값은 오류, 틀 표시 �
   fs.writeFileSync(path.join(dir, 'infoux.json'), JSON.stringify({ profile: 'public-service' }))
   r = run(dir)
   assert.equal(r.status, 0, r.stdout + r.stderr) // 카피 톤은 알리기만 한다(lib/rule-tier.js)
-  assert.match(r.stderr, /\[WARN\][\s\S]*?\[R-43\]/)
+  assert.match(r.stderr, /\[WARN·취향\][\s\S]*?\[R-43\]/)
   // 편집 훅처럼 파일 하나를 인자로 줘도 납품 범위로 본다 — 자리값(R-23)은 여전히 오류다
   fs.writeFileSync(path.join(dir, 'pages', 'notice.html'), page('<h1>페이지 제목</h1>'))
   r = run(dir, [path.join(dir, 'pages', 'notice.html')])

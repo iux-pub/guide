@@ -155,14 +155,16 @@ function error(file, line, msg, code, rule) {
   if (isTaste(msg, rule)) return warn(file, line, msg, code, rule)
   if (blockExcepted(msg, code, rule)) return
   const loc = line ? `${file}:${line}` : file
-  console.error(`${RED}[${rule}]${RESET} ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
+  console.error(`${RED}[ERROR ${rule}]${RESET} ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
   errorCount++
 }
 
 function warn(file, line, msg, code, rule) {
   if (blockExcepted(msg, code, rule)) return
   const loc = line ? `${file}:${line}` : file
-  console.warn(`${YELLOW}[${rule}]${RESET}  ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
+  // 색만으로는 훅 출력에서 오류와 경고가 갈리지 않는다 — 글자로 적고, 취향 규칙은 표시를 붙인다
+  const label = isTaste(msg, rule) ? 'WARN·취향' : 'WARN'
+  console.warn(`${YELLOW}[${label} ${rule}]${RESET}  ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
   warnCount++
 }
 

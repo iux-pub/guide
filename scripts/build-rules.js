@@ -139,6 +139,10 @@ function buildConventionPage(cat) {
     const enforcementStr = (r.enforcement || []).join(' · ')
     lines.push(`**심각도:** ${severityBadge(r.severity)} &nbsp; **검증:** ${enforcementStr}`)
     lines.push('')
+    if (r.tier === 'taste') {
+      lines.push('**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.')
+      lines.push('')
+    }
 
     if (r.rationale) {
       lines.push(`> ${r.rationale}`)

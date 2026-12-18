@@ -167,7 +167,9 @@ function error(file, line, msg, code) {
 function warn(file, line, msg, code) {
   if (blockExcepted(file, line, msg)) return
   const loc = line ? `${file}:${line}` : file
-  console.warn(`${YELLOW}[WARN]${RESET}  ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
+  // 취향 규칙은 표시를 붙인다 — 오류와 함께 나와도 고칠 것과 사람이 볼 것이 갈린다
+  const label = isTaste(msg) ? '[WARN·취향]' : '[WARN]'
+  console.warn(`${YELLOW}${label}${RESET}  ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)
   warnCount++
 }
 

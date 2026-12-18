@@ -7,19 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+규칙과 검사가 늘면서 하네스가 딱딱해졌다는 진단에 따라 완화했다. 정답이 있는 것만 오류로 막고, 사람이 판단할 것은 알리기만 한다.
+
 ### 업그레이드 안내 (파생 프로젝트)
 
-- BREAKING(검사): 이미 「승인」을 받은 `docs/design-plan.md`도 다음 두 줄이 없으면 `npm run check:release`(CT-04)가 실패한다 — 「재료」의 `- 정보 등급: …`(N²SF 기밀 C·민감 S·공개 O, 민감이면 발주처 승인 일자·담당자), 「사람 판정」의 `- 디자이너 수정본: …`(파일·Figma 경로). 서식은 `contracts/design-plan.md`.
+- 취향 규칙 여섯 개(R-25 섹션 리듬·R-34 장식 효과·R-35 반경과 그림자·R-36 이모지·R-42 히어로 형식·R-43 카피 톤)가 오류에서 경고로 내려갔다. `npm run check`와 편집 훅은 이 규칙으로 실패하지 않는다. 예전처럼 막으려면 `STRICT=1 npm run check`를 쓴다.
+- 납품 검사(`npm run check:release`, CT-04)가 막는 것은 `docs/design-plan.md`의 사람 판정 「승인」 하나다. 나머지 칸·줄은 비어 있으면 경고만 낸다.
+- 스타터의 `AGENTS.md`·`CLAUDE.md`를 새 판으로 바꾼다. `CLAUDE.md`는 `@AGENTS.md`로 계약을 불러온다.
+
+### Changed
+
+- 규칙 등급 — `rules.json`에 `tier`(floor·taste)를 두었다. 바닥(접근성·법령·KRDS 필수·빌드)은 오류로 막고, 취향(섹션 구성·장식·모양·카피 톤)은 경고로 알리기만 한다. 두 검사기가 출력 단계에서 취향 규칙의 오류를 경고로 낮춘다(`scripts/lib/rule-tier.js`). R-40의 마케팅 템플릿 섹션과 R-41의 서브 첫 섹션 히어로도 경고로 내렸다(통합검색·h1·브레드크럼은 오류 그대로).
+- 납품 관문 — 디자인 기록에서 납품을 막는 것은 사람 판정뿐이다. 네 제목·자리값·정보 등급 줄·디자이너 수정본 줄은 경고다.
+- 상시 문서 — 루트 `AGENTS.md`를 단일 계약으로 줄였고(21KB → 10KB) `CLAUDE.md`는 그것을 불러오는 짧은 파일이다(25KB → 1KB). 규칙 목록에는 오류로 막는 규칙만 싣는다. 스타터의 두 파일도 같은 구조로 줄였다(13KB → 5KB). CSS 구조·반응형 안내는 `src/styles/AGENTS.md`로 옮겼다.
+- 「위반하면 즉시 작업 중단」 문구를 걷었다 — 오류는 고치고, 고칠 수 없을 때 알린다. `CONTRACT.md`·`forbidden-patterns.md`에서 취향 규칙을 금지 목록에서 경고 목록으로 옮겼다.
+- 메인·랜딩 바닥 교정은 오류만 고친다. 경고는 고치지 않고 「교정 기록」에 목록으로 남겨 사람 판정에 넘긴다(`design-intelligence.md` §1-4, `agent-workflow.json` v6).
 
 ### Added
 
-- 디자인 기록 「재료」에 정보 등급·생성 도구·제외한 자료 줄, 「사람 판정」에 비교한 안·고른 안·디자이너 수정본·보존한 중간본 줄. 운영자·발주처 판정은 사람마다 따로 적고 마지막 「판정:」 줄을 납품 판정으로 읽는다. 절차 원본(`contracts/agent-workflow.json` v5)에 정보 등급 확인 단계와 중단 조건을 더했다.
+- 디자인 기록 「재료」에 정보 등급(N²SF 기밀 C·민감 S·공개 O)·생성 도구·제외한 자료 줄, 「사람 판정」에 비교한 안·고른 안·디자이너 수정본·보존한 중간본 줄. 운영자·발주처 판정은 사람마다 따로 적고 마지막 「판정:」 줄을 납품 판정으로 읽는다. 절차 원본에 정보 등급 확인 단계와 중단 조건을 더했다.
 - 접근성 검사에 WCAG 2.2 표적 크기(2.5.8, axe `target-size`)를 켰다 — pa11y의 standard는 2.1 태그만 넘겨 따로 켰고, HTMLCS가 axe 규칙 이름을 받지 않아 러너를 나눴다. 자동 규칙이 없는 2.2 항목(2.4.11·2.5.7·3.2.6·3.3.7·3.3.8)은 `references/accessibility.md` §11과 `release-checklist.md` §2 수동 항목으로 넣었다.
 - README·MCP README·MCP 지시문에 비공식 표기 — 행정안전부·NIA의 KRDS 보증이 아니며 기준 원본은 krds.go.kr.
 
 ### Fixed
 
-- 옛 메인 절차(방향 라운드·렌더 비평·결함 문항)를 아직 지시하던 문구를 새 절차로 고쳤다 — `art-direction.md` §9 납품 체크리스트, `CONTRACT.md` 로드 표, `release-checklist.md` 관련, `task-contract.md` 10·11번과 스키마 설명(없어진 §9 대신 §1-3), 문서 사이트 `design/index`·`aesthetics`, MCP README `list_blocks`.
+- 옛 메인 절차(방향 라운드·렌더 비평·결함 문항)를 아직 지시하던 문구를 새 절차로 고쳤다 — `art-direction.md` §9 납품 체크리스트, `CONTRACT.md` 로드 표, `release-checklist.md` 관련, `task-contract.md` 10·11번과 스키마 설명, 문서 사이트 `design/index`·`aesthetics`, MCP README `list_blocks`. 스타터 `.cursorrules`가 폐기한 스킬 경로를 가리키던 것도 고쳤다.
 
 ## [4.1.1] - 2026-11-30
 

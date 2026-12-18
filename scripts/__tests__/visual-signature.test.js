@@ -360,11 +360,11 @@ test('R-34: 페이지가 그림으로 넣은 로컬 SVG만 모으고 로고·아
   for (const p of ['/assets/ieodo-section-wide.svg', '/assets/scene-narrow.svg', '/assets/social-cities.svg']) assert.ok(!v.isMarkAsset(p), p)
 })
 
-test('check-violations가 인자로 받은 그림 SVG에 R-34를 적용하고 로고 SVG는 건너뛴다', () => {
+test('check-violations가 인자로 받은 그림 SVG에 R-34를 적용하고(취향 — 경고) 로고 SVG는 건너뛴다', () => {
   const violet = '<svg><linearGradient id="a"><stop offset="0" stop-color="#7c3aed"/></linearGradient></svg>'
   const scene = runOn({ 'scene.svg': violet })
-  assert.equal(scene.status, 2, scene.stdout + scene.stderr)
-  assert.match(scene.stderr, /\[R-34\] 그림 자산 안 보라/)
+  assert.equal(scene.status, 0, scene.stdout + scene.stderr)
+  assert.match(scene.stderr, /\[WARN\][\s\S]*?\[R-34\] 그림 자산 안 보라/)
   const logo = runOn({ 'logo.svg': violet })
   assert.doesNotMatch(logo.stderr, /\[R-34\]/)
 })

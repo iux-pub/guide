@@ -218,27 +218,28 @@ test('검사기 — 블록 스타일의 값을 넓히면 그대로 잡는다', (
   assert.equal(status, 0, '그림자 blur는 경고다')
 })
 
-test('검사기 — 블록 파일 안이라도 등록되지 않은 위반은 잡는다', () => {
+// R-35(반경)는 취향 규칙이다 — 알리기만 하고 막지 않는다(lib/rule-tier.js). 등록되지 않은 표현은 경고로 남는다
+test('검사기 — 블록 파일 안이라도 등록되지 않은 위반은 알린다', () => {
   const { status, out } = tempProject((dir, styles) => {
     fs.appendFileSync(path.join(styles, 'scene-header.css'), '\n.scene-header__chip {\n  @apply rounded-[99rem];\n}\n')
   })
-  assert.equal(status, 2, out)
-  assert.match(out, /\[ERROR\] src[\\/]styles[\\/]6-components[\\/]scene-header\.css:\d+\n\s+\[R-35\] 반경 99rem/)
+  assert.equal(status, 0, out)
+  assert.match(out, /\[WARN\]\s+src[\\/]styles[\\/]6-components[\\/]scene-header\.css:\d+\n\s+\[R-35\] 반경 99rem/)
   assert.match(out, /블록 예외 4건 적용/)
 })
 
 test('검사기 — 계약 파일이 없으면 예외 없이 검사한다', () => {
   const { status, out } = tempProject(dir => fs.rmSync(path.join(dir, 'contracts', 'block-exceptions.json')))
-  assert.equal(status, 2, out)
+  assert.equal(status, 0, out)
   assert.doesNotMatch(out, /블록 예외/)
   assert.equal((out.match(/\[R-35\] 반경 99rem/g) || []).length, 2)
 })
 
-test('검사기 — 블록 밖 파일에 같은 표현을 쓰면 잡는다', () => {
+test('검사기 — 블록 밖 파일에 같은 표현을 쓰면 알린다', () => {
   const { status, out } = tempProject((dir, styles) => {
     fs.writeFileSync(path.join(styles, 'my-search.css'), '.my-search {\n  @apply border border-[var(--color-border)] rounded-[99rem] [word-break:keep-all];\n}\n')
     fs.appendFileSync(path.join(styles, 'index.css'), '@import "./my-search.css";\n')
   })
-  assert.equal(status, 2, out)
+  assert.equal(status, 0, out)
   assert.match(out, /my-search\.css:\d+\n\s+\[R-35\] 반경 99rem/)
 })

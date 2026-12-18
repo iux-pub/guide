@@ -13,6 +13,13 @@
 
 const fs = require('fs')
 const path = require('path')
+// 규칙 등급 — 취향 규칙은 경고로 낮춘다. 없으면(오래된 파생 프로젝트) 낮추지 않는다
+let isTaste = () => false
+try {
+  isTaste = require('./lib/rule-tier').isTaste
+} catch {
+  // lib/rule-tier.js가 없는 저장소 — 옛 동작 그대로
+}
 
 const ROOT = path.resolve(__dirname, '..')
 const SNIPPETS_DIR = path.join(ROOT, 'src/snippets')
@@ -144,6 +151,8 @@ function blockExcepted(msg, code, rule) {
 }
 
 function error(file, line, msg, code, rule) {
+  // 취향 규칙은 알리기만 한다 — 오류로 막지 않는다(lib/rule-tier.js)
+  if (isTaste(msg, rule)) return warn(file, line, msg, code, rule)
   if (blockExcepted(msg, code, rule)) return
   const loc = line ? `${file}:${line}` : file
   console.error(`${RED}[${rule}]${RESET} ${loc}\n  ${msg}${code ? `\n  ${DIM}${code}${RESET}` : ''}`)

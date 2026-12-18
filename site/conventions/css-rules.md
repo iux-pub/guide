@@ -19,8 +19,8 @@ CSS 파일 작성 시 적용되는 값·문법 규칙이다. Tailwind v4 + INFOU
 | R-24 | 한글 조판 하한 — keep-all 존재 필수·음수 자간(2.4rem 이상 제목 -0.03em 이내 예외)·keep-all 무력화 금지, 1.5 미만 행간 경고(마크업은 오류) | error | check-violations.js |
 | R-26 | 폰트 스택 — 1순위는 카탈로그 한글 폰트, 서체는 토큰으로만(font-family 직접값·font-serif·외부 폰트 호스트 금지) | error | build-tokens.js, check-violations.js |
 | R-31 | 루트 글자 크기는 62.5%로 고정한다 — 다른 값·vw 금지(경고) | warn | check-violations.js |
-| R-34 | 장식 효과 금지 — 장식 그라데이션·그라데이션 글자·글래스(backdrop)·큰 블러·컬러 글로우 그림자 | error | check-violations.js |
-| R-35 | 반경은 KRDS 상한 1.2rem, 완전 원형은 지정 블록·정사각 원형만, 그림자 blur는 2.4rem 이하 | error | check-violations.js |
+| R-34 | 장식 효과(취향 — 알리기만 한다) — 장식 그라데이션·그라데이션 글자·글래스(backdrop)·큰 블러·컬러 글로우 그림자 | warn | check-violations.js |
+| R-35 | 모양(취향 — 알리기만 한다) — KRDS 반경 상한 1.2rem을 넘는 반경, 지정 블록·정사각 원형 밖의 완전 원형, 2.4rem 넘는 그림자 blur | warn | check-violations.js |
 | R-37 | Tailwind 기본 타입·행간·간격·컨테이너 스케일 금지 — 62.5% 루트에서 37.5% 작아진다, rem 임의값을 쓴다 | error | check-violations.js |
 | R-38 | KRDS 최소 글자 — 1.3rem 미만 금지, body 1.6rem·본문 성격 요소 1.5rem 이상, 단계 밖 크기 경고 | error | check-violations.js |
 | R-48 | 모바일 우선 — 360px 넘는 모바일 고정 폭 금지, 모바일 기본 열 없는 3열 이상 그리드 경고 | error | check-violations.js |
@@ -244,9 +244,9 @@ html[data-font-scale="large"] { font-size: 75%; }   // 글자 크기 조절
 
 ---
 
-## R-34 — 장식 효과 금지 — 장식 그라데이션·그라데이션 글자·글래스(backdrop)·큰 블러·컬러 글로우 그림자
+## R-34 — 장식 효과(취향 — 알리기만 한다) — 장식 그라데이션·그라데이션 글자·글래스(backdrop)·큰 블러·컬러 글로우 그림자
 
-**심각도:** `error` &nbsp; **검증:** check-violations.js
+**심각도:** `warn` &nbsp; **검증:** check-violations.js
 
 > AI가 만든 화면을 알아보게 하는 첫 서명이 보라→파랑 그라데이션, 글래스 카드, 흐린 블롭, 색 번진 그림자다(AP-3·AP-4). KRDS에는 글래스·글로우가 없고, 공공·기관 화면의 신뢰 톤과 고대비 모드를 깨뜨린다. 그라데이션은 표현 등급(infoux.json profile → contracts/profiles.json expression, 없으면 restrained)으로 판정한다 — utility·restrained는 error, expressive는 warn. 보라·남색 계열(hue 225~300°, 채도 0.25 이상, 토큰은 실제 색으로 풀어 본다)은 등급과 상관없이 error다. 사진 위 글자 대비 스크림(투명 → 검정 알파·바탕 한 색의 선형 페이드)과 가로 스크롤 힌트는 허용하고, 무채색 그라데이션(스켈레톤 반짝임)은 warn이다. background-clip:text, backdrop-filter·backdrop-*, 4px(0.4rem) 이상 블러, blur가 있는데 색이 검정 계열이 아닌 그림자(box-shadow·text-shadow·drop-shadow·shadow-[…]·그림자 모양 커스텀 속성)는 error다. spread만 있는 포커스 링(0 0 0 0.4rem var(--color-border-primary))은 그림자가 아니라 통과한다. 문서 사이트 크롬(src/styles/docs.css)은 제외한다. 그림 자산(img·picture로 넣는 독립 .svg) 안의 그라데이션은 CSS 장식과 따로 본다 — 장면의 빛·깊이·재질(하늘의 명도 변화, 물속 색 감쇠, 곡면 음영, 퇴적층)을 그릴 때만 쓰고 무엇을 그렸는지 디자인 계획에 적는다. 판·단추·글자·섹션 바탕은 그림이 아니다. 그림 안에서도 보라·남색 계열은 error다(납품 페이지가 넣은 SVG와 인자로 받은 .svg를 읽는다, 로고·아이콘·스프라이트는 뺀다). 판정 기준은 design-intelligence §5-10이다.
 
@@ -273,9 +273,9 @@ focus-visible:shadow-[0_0_0_0.4rem_var(--color-border-primary)]   // spread만 �
 
 ---
 
-## R-35 — 반경은 KRDS 상한 1.2rem, 완전 원형은 지정 블록·정사각 원형만, 그림자 blur는 2.4rem 이하
+## R-35 — 모양(취향 — 알리기만 한다) — KRDS 반경 상한 1.2rem을 넘는 반경, 지정 블록·정사각 원형 밖의 완전 원형, 2.4rem 넘는 그림자 blur
 
-**심각도:** `error` &nbsp; **검증:** check-violations.js
+**심각도:** `warn` &nbsp; **검증:** check-violations.js
 
 > KRDS Shape는 반경 2~12px(Xlarge 12px)이고 Elevation은 검정 알파 3단계(Level-3 blur 24px)다. 22~24px 둥근 카드와 알약 버튼은 AI 슬롭 서명이다. CSS 선언(border-radius·border-*-radius), @apply·class의 rounded-[N]·rounded(-방향)-full·[border-radius:N]을 본다(scripts/lib/shape-motion.js). 1.2rem 넘는 반경은 오류. 완전 원형(rounded-full·50% 이상·100rem 이상)은 contracts/art-direction.json shape.pillBlocks(switch·avatar) 블록과 정사각 원형(같은 블록·class에 w-[x]=h-[x]·size-[x]·aspect-square·aspect-ratio:1)만 통과하고 그 밖은 오류다 — 배지 점(badge--dot)·아이콘 원은 정사각이라 통과, tag·chip·pagination·progress·버튼은 KRDS가 비원형 반경을 정해 오류다. 허용 블록 안의 2rem 이상(switch 100px)은 원형 의도로 본다. box-shadow·shadow-[…]의 blur가 2.4rem을 넘으면 경고다. 이름 스케일(rounded-lg 등)은 R-01 경고가 본다.
 

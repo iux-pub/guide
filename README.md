@@ -79,13 +79,13 @@ npm run sync:starter:push  # 검토 후 iux-pub/starter 원격 배포
 
 ### 작업 시작 시 — 자동 적용
 
-저장소에서 UI/CSS/HTML 작업을 시작하면 별도 트리거 없이 infoUX 계약이 발효된다. AI는 구현 전에 `contracts/task-contract.md` 형식으로 다음을 먼저 확정한다.
+저장소에서 UI/CSS/HTML 작업을 시작하면 별도 트리거 없이 infoUX 계약이 발효된다. AI는 시작할 때 세 가지를 정한다(`contracts/task-contract.md`). `infoux.json`에 있으면 그것이 선언이다.
 
-- 사이트 유형과 사용자의 핵심 과업
-- 페이지/section 패턴
-- 재사용할 기존 컴포넌트
-- 인터랙티브 위젯과 접근성 패턴
-- 공공 아이덴티티 적용 여부와 예외
+- 사이트 유형
+- 사용자의 핵심 과업
+- 페이지 유형
+
+나머지는 작업하면서 정하고, 정하지 못한 것은 가정을 밝히고 진행한다.
 
 이후 AI는:
 - 코드 생성 전 일반사이트/공공서비스/공공기관/CMS·관리자/커머스·예약 중 먼저 판정
@@ -185,7 +185,7 @@ npm run sync:starter:push  # 검토 후 iux-pub/starter 원격 배포
 
 ### 하네스 강제 계층
 
-1. Task Contract가 구현 전에 사이트 유형, 사용자 과업, 재사용 패턴과 위젯을 확정한다.
+1. Task Contract로 사이트 유형, 사용자 과업, 페이지 유형을 정한다.
 2. MCP `get_workflow`(작업별 절차)와 경로별 `AGENTS.md`/Copilot instructions가 필요한 규칙만 제공한다.
 3. 기존 컴포넌트 카탈로그와 승인 패턴을 조합해 첫 생성의 준수율을 높인다.
 4. `rules.json`과 `contracts/`가 기계 판독 가능한 계약을 제공한다.

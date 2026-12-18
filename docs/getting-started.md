@@ -104,7 +104,7 @@ nvm use           # 자동으로 .nvmrc 따라 전환
 
 **자동 (CLAUDE.md)**: 저장소 루트의 `CLAUDE.md`를 Claude Code가 자동으로 읽는다. 별도 설정 불필요.
 
-**infoUX MCP**: 작업 절차는 MCP `get_workflow`(페이지·폼·위젯·토큰 등)로 받는다. 구현 전 `contracts/task-contract.md` 형식으로 판단을 확정한다. 스킬 계층은 2026-07-29 폐기됐다.
+**infoUX MCP**: 작업 절차는 MCP `get_workflow`(페이지·폼·위젯·토큰 등)로 받는다. 시작할 때 사이트 유형·핵심 과업·페이지 유형을 정한다(`contracts/task-contract.md`). 스킬 계층은 2026-07-29 폐기됐다.
 
 MCP 등록:
 ```bash

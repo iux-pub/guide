@@ -1,16 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "INFOUX Agent Workflow",
-  "version": 6,
+  "version": 7,
   "description": "Codex, Claude 및 다른 에이전트가 동일하게 수행해야 하는 UI 작업 절차.",
   "steps": [
     {
       "id": "task-contract",
-      "instruction": "contracts/task-contract.md 형식으로 사이트 유형, 핵심 과업, 표현 등급(expression), 페이지 패턴, 재사용 컴포넌트, 위젯과 예외를 선언한다."
+      "instruction": "사이트 유형, 핵심 과업, 페이지 유형을 정한다(contracts/task-contract.md). infoux.json에 profile·pageTypes가 있으면 그것이 선언이다. 단순 수정은 응답에 한 줄로 밝힌다. 정하지 못한 것은 가정을 밝히고 진행한다."
     },
     {
       "id": "select-workflow",
-      "instruction": "작업에 맞는 절차를 적용한다. 절차는 references/workflows/*.md에 있고 infoUX MCP의 get_workflow로 받는다(design-page, create-component, design-form, design-widget, change-token, init-project, review-ui)."
+      "instruction": "작업에 맞는 절차를 읽는다. 절차는 references/workflows/*.md에 있고 infoUX MCP의 get_workflow로 받는다(design-page, create-component, design-form, design-widget, change-token, init-project, review-ui)."
     },
     {
       "id": "load-scope",
@@ -18,7 +18,8 @@
     },
     {
       "id": "art-direction",
-      "instruction": "get_art_direction(profile) 또는 references/art-direction.md로 표현 등급 상세, 타이포 페어링, 팔레트, 섹션 리듬, 카피 톤을 확정하고 실제 용어·콘텐츠 소스(contentSources)를 확보한다."
+      "instruction": "표현 수위·타이포·팔레트 기준이 필요하면 get_art_direction(profile) 또는 references/art-direction.md를 참고한다. 문구를 쓸 때는 실제 용어·콘텐츠의 출처(contentSources)를 확보한다.",
+      "appliesTo": "서브·게시판·폼 — 필요할 때"
     },
     {
       "id": "design-direction",
@@ -27,7 +28,7 @@
     },
     {
       "id": "compose-approved-patterns",
-      "instruction": "서브·게시판·폼은 기존 컴포넌트 카탈로그와 승인 패턴으로 구현한다. 메인·랜딩은 카탈로그 조합을 강제하지 않는다 — 마크업·접근성은 카탈로그를 참고하고 모양은 생성한 디자인을 따른다."
+      "instruction": "기존 컴포넌트와 스니펫을 먼저 찾아 쓴다. 서브·게시판·폼은 카탈로그와 승인 패턴으로 구현한다. 메인·랜딩은 카탈로그 조합을 강제하지 않는다 — 마크업·접근성은 카탈로그를 참고하고 모양은 생성한 디자인을 따른다."
     },
     {
       "id": "floor-correction",
@@ -41,15 +42,12 @@
     },
     {
       "id": "verify",
-      "instruction": "동일한 check, lint, test 명령을 실행하고 실패를 숨기지 않는다. 납품 전에는 check:release를 실행한다."
+      "instruction": "check, lint 명령을 돌리고 오류를 고친다. 실패를 숨기지 않고, 오류가 남은 채로 끝났다고 보고하지 않는다. 납품 전에는 check:release를 돌린다 — 메인·랜딩은 사람 판정 승인이 있어야 통과한다."
     }
   ],
   "stopConditions": [
-    "Task Contract 필수 판단이 비어 있음",
-    "필수 접근성 패턴이 확정되지 않음",
-    "외부 AI에 넣을 자료의 정보 등급이 확인되지 않음",
-    "메인·랜딩 납품인데 사람 판정 승인이 없음",
-    "규칙 또는 검증 명령 실패"
+    "외부 AI에 넣을 자료에 비공개 표시나 개인정보가 있는데 발주처 승인이 확인되지 않음 — 기계가 잡지 못하고 되돌릴 수 없다. 사용자에게 확인한다",
+    "오류를 요구사항을 바꾸지 않고는 고칠 수 없음 — 무엇이 부딪치는지와 선택지를 사용자에게 알린다"
   ],
   "parity": {
     "workflowSource": "references/workflows",

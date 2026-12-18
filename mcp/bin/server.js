@@ -61,13 +61,13 @@ const INSTRUCTIONS = `INFOMIND UX팀의 HTML/CSS 퍼블리싱 기준(infoUX)을 
 
 1. 사이트 유형을 판정한다 — 일반사이트 / 공공서비스 / 공공기관 / CMS·관리자 / 커머스·예약.
    판단이 서지 않으면 get_reference("project-profiles")를 읽는다.
-   판정했으면 get_profile(id)로 section 흐름·우선 컴포넌트·밀도를 가져간다.
    프로젝트에 infoux.json이 있으면 그 profile 값이 판정 결과다 — 다시 판정하지 않는다.
-   프리셋과 함께 get_art_direction(profile)로 표현 등급·타이포·팔레트·카피 톤 기준을 가져간다.
+   서브·게시판·폼에서 section 흐름·밀도·표현 수위 기준이 필요하면 get_profile(id)·get_art_direction(profile)을
+   참고한다. 매번 받지 않는다. 정하지 못한 것은 가정을 한 줄로 밝히고 진행한다.
 2. 색상은 반드시 토큰을 쓴다. hex/rgb/hsl 직접 작성 금지. get_tokens로 확인한다.
    토큰명을 지어내지 않는다 — 목록에 없으면 사용자에게 확인한다.
 3. 컴포넌트는 카탈로그를 먼저 본다. list_components → get_component 순으로 확인하고
-   기존 스니펫을 조합한다. 카탈로그 밖 컴포넌트는 임의 생성하지 않는다.
+   기존 스니펫을 조합한다. 없으면 프로젝트 패턴으로 만들지 공통 컴포넌트로 올릴지 사용자에게 묻는다.
    페이지·폼·위젯 설계나 컴포넌트 신규 생성처럼 절차가 정해진 작업은 get_workflow를 먼저 읽는다.
 4. 아이콘도 카탈로그에서 가져온다. list_icons(query) → get_icon(name) 순으로 확인한다.
    **아이콘 이름을 지어내지 않는다** — 목록에 없는 이름을 쓰면 화면에 아무것도 안 나온다.
@@ -80,8 +80,7 @@ const INSTRUCTIONS = `INFOMIND UX팀의 HTML/CSS 퍼블리싱 기준(infoUX)을 
    알리기만 하고, 메인·랜딩에서는 고치지 않는다.
 6. 간격·크기·타이포 스케일·반경은 토큰이 아니라 rem 임의값(p-[1.6rem])으로 쓴다 — 루트가 62.5%라 Tailwind 기본 스케일(p-4·text-sm)은 37.5% 작게 렌더된다(R-37). 모션·z-index는 CSS 값이나 Tailwind 임의값(duration-[200ms], z-[1050])으로 쓴다.
 7. 원칙이 충돌하면 get_reference("trade-off-rules")의 우선순위를 따른다. 접근성이 1순위다.
-   화면을 마무리했으면 get_reference("release-checklist")로 점검한다 — 접근성·과업 흐름·품질은
-   100% 통과가 조건이다.
+   납품 전에는 get_reference("release-checklist")로 점검한다 — 접근성·과업 흐름 항목은 빠짐없이 본다.
 8. 메인·랜딩 페이지(pageType main)는 코드를 쓰기 전에 get_reference("design-intelligence")를 읽는다.
    자유롭게 디자인하고 바닥만 교정한다 — 실제 재료와 다섯 줄 브리프로 만들고, 오류만 가장 좁게 고치고,
    디자인을 다시 하지 않는다. 블록 카탈로그·형식표·견본·결함 문항을 생성 맥락에 넣지 않는다 — 블록 카탈로그

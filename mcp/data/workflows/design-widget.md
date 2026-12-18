@@ -6,9 +6,8 @@
 
 1. native HTML로 해결 가능한지 먼저 확인한다.
 2. `references/html-semantics.md`에서 해당 위젯 패턴을 선택한다.
-3. Task Contract의 `interactive`에 위젯명과 상태를 기록한다.
-4. 트리거, 제어 대상, id 관계, 초기 상태, 종료 조건을 정한다.
-5. Tab, Enter, Space, Escape, 화살표 키와 포커스 복귀 규칙을 정한다.
+3. 트리거, 제어 대상, id 관계, 초기 상태, 종료 조건을 정한다.
+4. Tab, Enter, Space, Escape, 화살표 키와 포커스 복귀 규칙을 정한다.
 
 ## 필수 패턴
 

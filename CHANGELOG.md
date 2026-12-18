@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-규칙과 검사가 늘면서 하네스가 딱딱해졌다는 진단에 따라 완화했다. 정답이 있는 것만 오류로 막고, 사람이 판단할 것은 알리기만 한다.
+## [4.2.0] - 2026-12-18
+
+규칙과 검사가 늘면서 하네스가 딱딱해졌다는 진단에 따라 완화한 릴리스다. 정답이 있는 것만 오류로 막고, 사람이 판단할 것은 알리기만 한다. 함께 올린 패키지: MCP `@infomind-ux/infoux-mcp` 0.6.0, 스타터 4.2.0. `create-infomind-ux`는 0.3.1 그대로다.
 
 ### 업그레이드 안내 (파생 프로젝트)
 

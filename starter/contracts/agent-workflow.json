@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "name": "INFOUX Agent Workflow",
-  "version": 5,
+  "version": 6,
   "description": "Codex, Claude 및 다른 에이전트가 동일하게 수행해야 하는 UI 작업 절차.",
   "steps": [
     {
@@ -23,7 +23,7 @@
     {
       "id": "design-direction",
       "appliesTo": "pageType main, 랜딩",
-      "instruction": "references/design-intelligence.md 절차를 따른다. 실제 콘텐츠(contentSources)와 기관 사진(출처·라이선스)을 확보하고, 외부 AI에 넣을 자료의 정보 등급(N²SF 기밀 C·민감 S·공개 O)을 확인해 docs/design-plan.md 재료에 적은 뒤(기밀은 넣지 않고, 민감은 발주처 승인·학습 제외가 확인될 때만), 기관·1순위 과업·사용자·기준 수준·피할 것을 다섯 줄 이내 브리프로 쓴 뒤, 브리프와 재료만으로 자유롭게 디자인한다. 옛 형식표·블록 카탈로그·견본·결함 문항을 생성 맥락에 넣지 않고, 표현 등급을 메인 생성의 상한으로 쓰지 않는다."
+      "instruction": "references/design-intelligence.md 절차를 따른다. 실제 콘텐츠(contentSources)와 기관 사진(출처·라이선스)을 확보하고, 외부 AI에 넣을 자료의 정보 등급(N²SF 기밀 C·민감 S·공개 O)을 확인해 docs/design-plan.md 재료에 적은 뒤(기밀은 넣지 않고, 민감은 발주처 승인이 있을 때만), 기관·1순위 과업·사용자·기준 수준·피할 것을 다섯 줄 이내 브리프로 쓴 뒤, 브리프와 재료만으로 자유롭게 디자인한다. 옛 형식표·블록 카탈로그·견본·결함 문항을 생성 맥락에 넣지 않고, 표현 등급을 메인 생성의 상한으로 쓰지 않는다."
     },
     {
       "id": "compose-approved-patterns",
@@ -32,7 +32,7 @@
     {
       "id": "floor-correction",
       "appliesTo": "pageType main, 랜딩",
-      "instruction": "생성한 화면에 바닥만 적용한다: check·lint 오류, 접근성·과업 흐름, KRDS 대조, 카피 사실성. 위반한 지점만 가장 좁게 고치고(대비면 그 색의 명도, 터치 영역이면 그 요소의 여백) 디자인을 다시 하지 않는다. 검사 규칙과 디자인이 정면으로 부딪치면 지우기 전에 exceptions[]에 예외로 올리고 사람에게 넘긴다. 바꾼 것을 docs/design-plan.md 교정 기록에 적는다. 모델 평가자의 판정으로 디자인을 채택하거나 버리지 않는다."
+      "instruction": "생성한 화면에 바닥만 적용한다: check·lint 오류, 접근성·과업 흐름, KRDS 대조, 카피 사실성. 오류와 표시 없는 경고를 가장 좁게 고치고(대비면 그 색의 명도, 터치 영역이면 그 요소의 여백) 디자인을 다시 하지 않는다. 「취향」 표시가 붙은 경고(섹션 구성·장식·모양·카피 톤)는 고치지 않고 목록으로 남긴다. 오류 규칙과 디자인이 정면으로 부딪치면 지우기 전에 exceptions[]에 예외 후보로 올리고 사람에게 넘긴다. 바꾼 것을 docs/design-plan.md 교정 기록에 적는다. 모델 평가자의 판정으로 디자인을 채택하거나 버리지 않는다."
     },
     {
       "id": "human-verdict",

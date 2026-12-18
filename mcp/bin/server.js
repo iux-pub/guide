@@ -75,22 +75,19 @@ const INSTRUCTIONS = `INFOMIND UX팀의 HTML/CSS 퍼블리싱 기준(infoUX)을 
    「세트에 있음」은 바로 쓰고, 「카탈로그에만 있음」은 사용자가 세트에 넣어야(채택) 쓸 수 있다.
    카탈로그에도 없으면 UX팀에 요청한다 (R-27). 세트에 없는 아이콘을 SVG로 직접 넣지 않는다.
    장식용은 aria-hidden, 의미를 담으면 role="img"+aria-label을 붙인다.
-5. 규칙 ${RULE_RANGE}을 지킨다. get_rules로 확인한다. BEM, 접근성, 금지 패턴이 여기 있다.
+5. 규칙 ${RULE_RANGE}은 get_rules로 확인한다. 오류 규칙은 정답이 있는 것(접근성·법령·KRDS 필수·빌드)이라 고친다.
+   경고 규칙은 작업·납품을 막지 않는다. 그중 취향 규칙(tier taste — 섹션 구성·장식·모양·카피 톤)은 사람이 판단할 것이라
+   알리기만 하고, 메인·랜딩에서는 고치지 않는다.
 6. 간격·크기·타이포 스케일·반경은 토큰이 아니라 rem 임의값(p-[1.6rem])으로 쓴다 — 루트가 62.5%라 Tailwind 기본 스케일(p-4·text-sm)은 37.5% 작게 렌더된다(R-37). 모션·z-index는 CSS 값이나 Tailwind 임의값(duration-[200ms], z-[1050])으로 쓴다.
 7. 원칙이 충돌하면 get_reference("trade-off-rules")의 우선순위를 따른다. 접근성이 1순위다.
    화면을 마무리했으면 get_reference("release-checklist")로 점검한다 — 접근성·과업 흐름·품질은
    100% 통과가 조건이다.
 8. 메인·랜딩 페이지(pageType main)는 코드를 쓰기 전에 get_reference("design-intelligence")를 읽는다.
-   생성은 자유롭게, 하네스는 바닥만 지킨다. 실제 콘텐츠(contentSources)와 기관 사진(출처·라이선스)을
-   확보하고, 외부 AI에 넣을 자료의 정보 등급(N²SF 기밀 C·민감 S·공개 O)을 확인한다 — 기밀은 넣지 않고 민감은
-   발주처 승인이 있을 때만 넣는다. 기관·1순위 과업·사용자·기준 수준·피할 것을 다섯 줄 브리프로 쓴 뒤, 브리프와 재료만으로
-   자유롭게 디자인한다. 블록 카탈로그·형식표·견본·결함 문항을 생성 맥락에 넣지 않는다 — 블록 카탈로그
+   자유롭게 디자인하고 바닥만 교정한다 — 실제 재료와 다섯 줄 브리프로 만들고, 오류만 가장 좁게 고치고,
+   디자인을 다시 하지 않는다. 블록 카탈로그·형식표·견본·결함 문항을 생성 맥락에 넣지 않는다 — 블록 카탈로그
    (list_blocks·get_block·compose_page)는 서브 페이지와 마크업 참고용이다.
-   그 뒤 바닥만 교정한다: npm run check·lint 오류, 접근성·과업 흐름, KRDS 대조, 카피 사실성.
-   위반한 지점만 가장 좁게 고치고 디자인을 다시 하지 않는다. 검사 규칙과 디자인이 정면으로 부딪치면
-   지우기 전에 exceptions[]에 예외로 올리고 사람에게 넘긴다. 바꾼 것은 get_reference("design-plan")
-   서식의 docs/design-plan.md 「교정 기록」에 적는다. 생성 결과는 디자이너가 수정하는 출발점이고,
-   운영자·발주자의 사람 판정 「승인」이 없으면 npm run check:release가 실패한다.
+   생성 결과는 디자이너가 수정하는 출발점이고, docs/design-plan.md에 사람 판정 「승인」이 없으면
+   npm run check:release가 실패한다.
 9. 페이지는 프로젝트 루트(*.html)나 pages/ 아래에 둔다. 다른 폴더에 두면 infoux.json "pages"에
    글롭을 더한다 — npm run check가 그 범위의 페이지만 page 계약으로 검사한다. 검사를 끄거나
    실패를 숨기는 훅·스크립트(|| true, 2>/dev/null)를 만들지 않는다.
@@ -682,6 +679,8 @@ function getRules({ id, category, severity } = {}) {
   for (const rule of found) {
     lines.push(`## ${rule.id} — ${rule.summary}`)
     lines.push(`- 심각도: ${normalizeSeverity(rule.severity)} / 분류: ${rule.category}`)
+    // 취향 규칙은 근거 문장에 옛 「오류」 표기가 남아 있어도 막지 않는다 — 등급을 먼저 보인다
+    if (rule.tier === 'taste') lines.push('- 등급: 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·납품을 막지 않는다(아래 근거의 「오류」는 검출 기준의 구분이다)')
     if (rule.enforcement?.length) lines.push(`- 검사: ${rule.enforcement.join(', ')}`)
     if (rule.rationale) lines.push(`- 이유: ${rule.rationale}`)
     if (rule.bad) lines.push('', '위반:', '```', examplesText(rule.bad), '```')

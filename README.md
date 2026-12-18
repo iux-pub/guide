@@ -220,7 +220,7 @@ prompts/                  LLM 컨텍스트 묶음 (대화 첨부용)
 starter/                  스타터 키트 (sync:starter로 배포)
 scripts/                  빌드/검사 스크립트
 rules.json                코딩 규칙 단일 소스
-CLAUDE.md                 LLM이 항상 따르는 룰
+AGENTS.md                 모든 에이전트가 따르는 계약 (CLAUDE.md가 불러온다)
 ```
 
 ---

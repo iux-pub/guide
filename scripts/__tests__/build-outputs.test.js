@@ -31,19 +31,20 @@ test('build-rules는 모르는 심각도를 그대로 흘리지 않고 실패한
   assert.throws(() => validateSeverities([{ id: 'R-98', severity: 'error' }, { id: 'R-99', severity: 'warning' }]), /R-99: "warning"/)
 })
 
-test('생성된 규칙 목록(CLAUDE.md·AGENTS.md)의 심각도 표기가 한 가지다', () => {
-  for (const [file, start, end] of [
-    ['CLAUDE.md', '<!-- RULES_START -->', '<!-- RULES_END -->'],
-    ['AGENTS.md', '<!-- AGENTS_RULES_START -->', '<!-- AGENTS_RULES_END -->']
-  ]) {
-    const doc = read(file)
-    const section = doc.slice(doc.indexOf(start), doc.indexOf(end))
-    const lines = section.split('\n').filter(l => /^- \**R-\d+/.test(l))
-    assert.equal(lines.length, RULES.rules.length, `${file} 규칙 줄 수 — npm run build:rules`)
-    for (const line of lines) {
-      assert.match(line, /^- \**R-\d+\** `(?:error|warn|info)` — /, `${file}: ${line.slice(0, 60)} — npm run build:rules`)
-    }
-  }
+test('AGENTS.md의 생성된 규칙 목록은 오류로 막는 규칙만 싣는다 — CLAUDE.md는 목록 없이 AGENTS.md를 불러온다', () => {
+  const doc = read('AGENTS.md')
+  const section = doc.slice(doc.indexOf('<!-- AGENTS_RULES_START -->'), doc.indexOf('<!-- AGENTS_RULES_END -->'))
+  const ids = section.split('\n').map(l => (l.match(/^- \*\*(R-\d+)\*\* — /) || [])[1]).filter(Boolean)
+  const blocking = RULES.rules.filter(r => r.severity === 'error').map(r => r.id)
+  assert.deepEqual(ids.sort(), blocking.sort(), 'AGENTS.md 규칙 줄 — npm run build:rules')
+  // 취향 규칙은 항상 읽히는 문서의 금지 목록에 없다
+  for (const r of RULES.rules.filter(r => r.tier === 'taste')) assert.ok(!ids.includes(r.id), `${r.id}는 취향 규칙이다`)
+  const claude = read('CLAUDE.md')
+  assert.match(claude, /^@AGENTS\.md$/m)
+  assert.ok(!claude.includes('<!-- RULES_START -->'), 'CLAUDE.md에 규칙 목록을 다시 넣지 않는다')
+  // 항상 읽히는 문서의 크기 상한 — 다시 불어나면 여기서 걸린다
+  assert.ok(Buffer.byteLength(doc) + Buffer.byteLength(claude) < 14000, `AGENTS.md + CLAUDE.md ${Buffer.byteLength(doc) + Buffer.byteLength(claude)}바이트`)
+  assert.ok(Buffer.byteLength(read('starter/AGENTS.md')) + Buffer.byteLength(read('starter/CLAUDE.md')) < 7000, '스타터 AGENTS.md + CLAUDE.md')
 })
 
 // ─── 토큰 카탈로그 (build-references.js) ────────────────────

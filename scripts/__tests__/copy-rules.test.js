@@ -575,7 +575,7 @@ function makeProject(files) {
 }
 const run = (dir, args = []) => spawnSync(process.execPath, [path.join(dir, 'scripts', 'check-violations.js'), ...args], { cwd: dir, encoding: 'utf8', env: { ...process.env, FORCE_COLOR: '0' } })
 
-test('검사기: 납품 페이지(pages/**)의 자리값은 오류, 틀 표시 페이지는 경고, 공공서비스 느낌표는 오류', () => {
+test('검사기: 납품 페이지(pages/**)의 자리값은 오류, 틀 표시 페이지는 경고, 공공서비스 느낌표(R-43 취향)는 경고', () => {
   const page = body => `<!DOCTYPE html><html lang="ko"><head><title>공지사항 | 제주특별자치도</title></head><body><a href="#main" class="skip-to-content">본문 바로가기</a><main id="main">${body}</main></body></html>`
   const dir = makeProject({
     'pages/notice.html': page('<h1>페이지 제목</h1>'),
@@ -592,9 +592,10 @@ test('검사기: 납품 페이지(pages/**)의 자리값은 오류, 틀 표시 �
   assert.equal(r.status, 0, r.stdout + r.stderr) // 사이트 유형이 없으면 제목 느낌표는 경고
   fs.writeFileSync(path.join(dir, 'infoux.json'), JSON.stringify({ profile: 'public-service' }))
   r = run(dir)
-  assert.equal(r.status, 2, r.stdout + r.stderr)
-  assert.match(r.stderr, /\[R-43\]/)
-  // 편집 훅처럼 파일 하나를 인자로 줘도 납품 범위로 본다
+  assert.equal(r.status, 0, r.stdout + r.stderr) // 카피 톤은 알리기만 한다(lib/rule-tier.js)
+  assert.match(r.stderr, /\[WARN·취향\][\s\S]*?\[R-43\]/)
+  // 편집 훅처럼 파일 하나를 인자로 줘도 납품 범위로 본다 — 자리값(R-23)은 여전히 오류다
+  fs.writeFileSync(path.join(dir, 'pages', 'notice.html'), page('<h1>페이지 제목</h1>'))
   r = run(dir, [path.join(dir, 'pages', 'notice.html')])
   assert.equal(r.status, 2, r.stdout + r.stderr)
 })

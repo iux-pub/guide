@@ -107,9 +107,9 @@ test('R-40 (2): 공공 메인은 첫 콘텐츠 2개 섹션 안에 과업 진입 
   assert.ok(none(scanPageRules(page({ main: INTRO + story }), mainOf({ type: 'sub-content' })), 'R-40'))
 })
 
-test("R-40 (3): 공공 메인의 마케팅 템플릿 섹션은 오류 — '숫자로 보는'·'요금제'·'FAQ'는 아니다", () => {
+test("R-40 (3): 공공 메인의 마케팅 템플릿 섹션은 경고 — '숫자로 보는'·'요금제'·'FAQ'는 아니다", () => {
   const sec = h => `<section class="section section--content"><div class="container"><h2>${h}</h2></div></section>`
-  for (const h of ['고객 후기', 'FEATURES', '이용자 후기', '요금 플랜']) assert.ok(has(scanPageRules(page({ main: INTRO + NOTICE + sec(h) }), mainOf({ type: 'main' })), 'R-40'), h)
+  for (const h of ['고객 후기', 'FEATURES', '이용자 후기', '요금 플랜']) assert.ok(has(scanPageRules(page({ main: INTRO + NOTICE + sec(h) }), mainOf({ type: 'main' })), 'R-40', 'warn'), h)
   for (const h of ['숫자로 보는 제주', '전기요금제 안내', '자주 묻는 질문']) assert.ok(none(scanPageRules(page({ main: INTRO + NOTICE + sec(h) }), mainOf({ type: 'main' })), 'R-40'), h)
   assert.ok(none(scanPageRules(page({ main: INTRO + NOTICE + sec('고객 후기') }), { profile: 'commerce-reservation', pageType: { type: 'main' } }), 'R-40'))
 })
@@ -124,9 +124,10 @@ test('R-41 (1): 선언된 3단계 이상 서브 페이지는 브레드크럼 —
   assert.ok(none(scanPageRules(page(), { profile: 'public-institution', pageType: { type: 'main', depth: 3 } }), 'R-41'))
 })
 
-test('R-41 (4): 서브 첫 섹션 hero-bleed는 공공·관리자 오류, 화면 높이 섹션은 경고', () => {
+test('R-41 (4): 서브 첫 섹션 hero-bleed와 화면 높이 섹션은 경고 — 공공·관리자에서도 막지 않는다', () => {
   const hero = '<section class="section section--intro hero-bleed"><div class="container"><h1>알림마당</h1></div></section>'
-  assert.ok(has(scanPageRules(page({ main: hero }), { profile: 'public-institution', pageType: { type: 'sub-content' } }), 'R-41'))
+  const strictHero = scanPageRules(page({ main: hero }), { profile: 'public-institution', pageType: { type: 'sub-content' } })
+  assert.ok(has(strictHero, 'R-41', 'warn') && !strictHero.some(f => f.rule === 'R-41' && f.severity === 'error' && /히어로/.test(f.message)), brief(strictHero))
   assert.ok(has(scanPageRules(page({ main: hero }), { profile: 'general-site', pageType: { type: 'sub-content' } }), 'R-41', 'warn'))
   const tall = '<section class="section section--intro min-h-screen"><div class="container"><h1>알림마당</h1></div></section>'
   assert.ok(has(scanPageRules(page({ main: tall }), { profile: 'public-institution', pageType: { type: 'sub-content' } }), 'R-41', 'warn'))

@@ -17,17 +17,17 @@ HTML 마크업 작성 규칙이다.
 | R-10 | 인터랙티브 요소는 시맨틱 HTML 사용 — div onclick 금지 | error | check-violations.js |
 | R-15 | HTML 기본 구조는 기존 인포마인드 사이트 패턴을 우선 유지한다 | error | check-html-structure.js |
 | R-23 | 가짜·자리 콘텐츠 금지 — 채움 문구·placeholder 핫링크·'질문 1' 연번 레이블·자리값 제목·지어낸 연락처 | error | check-violations.js |
-| R-25 | 섹션 리듬 — 동일 archetype 3연속·카드형 중첩 금지, archetype 선언 필수, 카드 그리드 남발 경고(납품 페이지는 3연속·3개부터 오류) | error | check-html-structure.js |
+| R-25 | 섹션 리듬(취향 — 알리기만 한다) — 동일 archetype 3연속·카드형 중첩·archetype 미선언·카드 그리드 남발 | warn | check-html-structure.js |
 | R-27 | 아이콘은 카탈로그에서 가져온다 — 임의 SVG 삽입 금지 | error | check-icons.js, check-html-structure.js, manual |
 | R-29 | 마크업의 BEM 클래스는 CSS에 실재해야 한다 — 없는 modifier 금지, 없는 element 경고 | error | check-html-structure.js |
 | R-30 | 링크는 실제 목적지와 그 목적지를 말하는 이름을 가진다 — 빈 값·#·javascript: 금지, 더보기만인 이름 경고 | error | check-html-structure.js |
 | R-32 | 푸터에 KRDS 명칭 '개인정보 처리방침' 링크를 실제 주소로 둔다 — 옛 명칭 금지, 강조는 그 링크에만 | error | check-html-structure.js |
-| R-36 | 이모지를 아이콘·불릿·배지·제목 장식으로 쓰지 않는다 — 아이콘은 카탈로그(R-27) | error | check-violations.js |
+| R-36 | 이모지(취향 — 알리기만 한다) — 아이콘·불릿·배지·제목 장식으로 쓴 이모지. 아이콘은 카탈로그(R-27) | warn | check-violations.js |
 | R-39 | main 안 h1은 하나, 제목 단계를 건너뛰지 않는다 | error | check-html-structure.js |
-| R-40 | 공공 화면은 모든 페이지 헤더에 통합검색을 두고, 공공 메인은 첫 화면에 과업 진입을 두며 마케팅 템플릿 섹션을 쓰지 않는다 | error | check-html-structure.js |
-| R-41 | 브레드크럼·사이드 메뉴는 본문 바로가기 목적지 밖, main 첫 제목은 h1, 3단계 이상 서브는 브레드크럼, 서브 첫 섹션은 비주얼 히어로가 아니다 | error | check-html-structure.js |
-| R-42 | 메인 히어로는 하나·첫 섹션, utility 등급은 히어로를 쓰지 않고, 화면 높이·스크롤 유도 큐를 두지 않는다 | error | check-html-structure.js |
-| R-43 | 카피 톤 — 번역투·2인칭 마케팅 문구 금지, 버튼은 '~하세요'가 아닌 동사형, 공공 화면 느낌표 금지 | error | check-violations.js |
+| R-40 | 공공 화면은 모든 페이지 헤더에 통합검색을 둔다(오류). 공공 메인 첫 화면의 과업 진입과 마케팅 템플릿 섹션은 알리기만 한다 | error | check-html-structure.js |
+| R-41 | 브레드크럼·사이드 메뉴는 본문 바로가기 목적지 밖, main 첫 제목은 h1, 3단계 이상 서브는 브레드크럼(오류). 서브 첫 섹션의 비주얼 히어로는 알리기만 한다 | error | check-html-structure.js |
+| R-42 | 히어로 형식(취향 — 알리기만 한다) — 둘 이상이거나 첫 섹션이 아닌 히어로, utility 등급의 히어로, 화면 높이·스크롤 유도 큐 | warn | check-html-structure.js |
+| R-43 | 카피 톤(취향 — 알리기만 한다) — 번역투·2인칭 마케팅 문구, '~하세요'로 끝나는 버튼, 공공 화면 느낌표 | warn | check-violations.js |
 | R-44 | 근거 없는 최상급·공공 화면의 성과 홍보 어조·대비 구문 표어와 해요체·경어 혼용을 경고한다 | warn | check-violations.js |
 | R-45 | 한국어 화면의 영문 전용 UI 레이블, lang 없는 언어 링크, 고르기만 해도 이동하는 select를 쓰지 않는다 | error | check-html-structure.js |
 | R-46 | publicIdentity가 required로 확정되지 않으면 공식 배너·운영기관 식별자·정부 상징을 만들지 않는다 | error | check-html-structure.js |
@@ -186,9 +186,11 @@ HTML 마크업 작성 규칙이다.
 
 ---
 
-## R-25 — 섹션 리듬 — 동일 archetype 3연속·카드형 중첩 금지, archetype 선언 필수, 카드 그리드 남발 경고(납품 페이지는 3연속·3개부터 오류)
+## R-25 — 섹션 리듬(취향 — 알리기만 한다) — 동일 archetype 3연속·카드형 중첩·archetype 미선언·카드 그리드 남발
 
-**심각도:** `error` &nbsp; **검증:** check-html-structure.js
+**심각도:** `warn` &nbsp; **검증:** check-html-structure.js
+
+**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.
 
 > "중앙 제목 + 카드 그리드" 반복은 규정 준수형 무개성의 최빈 패턴이다. 형제 section 시퀀스에서 동일 archetype(section--X) 3연속과 카드 안 카드 중첩은 error, 카드 그리드 섹션(같은 부모 아래 직계 .card 3개 이상)의 페이지당 3개 이상 또는 연속 배치는 warn으로 검출한다. 사이에 끼울 변주는 5-objects의 section-media(이미지-텍스트 교차)와 src/snippets/signature.md의 시그니처 요소다. hero-bleed(풀블리드 인트로)는 첫 섹션 전용이라 변주로 쓰지 않는다(R-42). 카드형은 card 토큰과, BEM 블록 토큰(__·-- 없음)이 -card·-tile로 끝나는 요소다(section·main·ul·ol·nav·header·footer 제외). 그리드는 같은 부모 아래 카드형이 3개 이상일 때이며, 자식이 하나인 래퍼(li > div > article.card)를 2단까지 따라가 센다(탭 패널·hidden 래퍼 제외). 그리드 섹션 2연속은 경고, 납품 페이지(infoux.json pages·루트 *.html·pages/**)에서는 3연속과 페이지당 3개 이상이 오류다. main 직계 section은 등록된 archetype(contracts/html-page-contract.json sectionArchetypes)을 정확히 하나 가진다 — 없으면 납품 페이지 오류·그 밖 경고, 둘 이상이면 경고(modifier를 빼 연속 판정을 우회하는 길을 막는다). 플레이그라운드는 archetype 판정에서 면제한다.
 
@@ -327,9 +329,11 @@ HTML 마크업 작성 규칙이다.
 
 ---
 
-## R-36 — 이모지를 아이콘·불릿·배지·제목 장식으로 쓰지 않는다 — 아이콘은 카탈로그(R-27)
+## R-36 — 이모지(취향 — 알리기만 한다) — 아이콘·불릿·배지·제목 장식으로 쓴 이모지. 아이콘은 카탈로그(R-27)
 
-**심각도:** `error` &nbsp; **검증:** check-violations.js
+**심각도:** `warn` &nbsp; **검증:** check-violations.js
+
+**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.
 
 > 이모지는 글리프 색이 고정돼 토큰·고대비 모드를 따르지 못하고 KRDS 아이콘 대비(3:1·7:1)를 보장할 수 없다. 플랫폼마다 모양이 다르고, 국내 사이트 96곳 중 1곳만 쓴다 — 흡수할 관행이 없는 AI 슬롭 서명이다. 제목(h1~h6)·버튼·링크·label·summary·th·li·legend·caption·.badge·.tag·__title·__label·__icon 안, 이모지만 있는 텍스트, CSS content(Tailwind [content:"…"]·content-[…] 포함)는 error, 그 밖의 본문은 warn, alt는 이미지 속 글자 전사일 수 있어 warn이다. HTML 엔티티(`&#x1F680;`)·CSS 이스케이프(`\1F449`)도 풀어 본다. ©·®·※·★·▲·①·☎·✔ 같은 텍스트 기호는 이모지가 아니라 통과한다. 링크·버튼 끝의 → ➜ » ▶는 warn — 카탈로그 chevron + aria-hidden을 쓴다. 웹 콘텐츠(스니펫 코드 블록·플레이그라운드·사이트 문서·납품 페이지)에만 적용하고 저장소 안내 문서(README·CLAUDE.md 등)는 대상이 아니다.
 
@@ -377,7 +381,7 @@ HTML 마크업 작성 규칙이다.
 
 ---
 
-## R-40 — 공공 화면은 모든 페이지 헤더에 통합검색을 두고, 공공 메인은 첫 화면에 과업 진입을 두며 마케팅 템플릿 섹션을 쓰지 않는다
+## R-40 — 공공 화면은 모든 페이지 헤더에 통합검색을 둔다(오류). 공공 메인 첫 화면의 과업 진입과 마케팅 템플릿 섹션은 알리기만 한다
 
 **심각도:** `error` &nbsp; **검증:** check-html-structure.js
 
@@ -399,7 +403,7 @@ HTML 마크업 작성 규칙이다.
 
 ---
 
-## R-41 — 브레드크럼·사이드 메뉴는 본문 바로가기 목적지 밖, main 첫 제목은 h1, 3단계 이상 서브는 브레드크럼, 서브 첫 섹션은 비주얼 히어로가 아니다
+## R-41 — 브레드크럼·사이드 메뉴는 본문 바로가기 목적지 밖, main 첫 제목은 h1, 3단계 이상 서브는 브레드크럼(오류). 서브 첫 섹션의 비주얼 히어로는 알리기만 한다
 
 **심각도:** `error` &nbsp; **검증:** check-html-structure.js
 
@@ -423,9 +427,11 @@ HTML 마크업 작성 규칙이다.
 
 ---
 
-## R-42 — 메인 히어로는 하나·첫 섹션, utility 등급은 히어로를 쓰지 않고, 화면 높이·스크롤 유도 큐를 두지 않는다
+## R-42 — 히어로 형식(취향 — 알리기만 한다) — 둘 이상이거나 첫 섹션이 아닌 히어로, utility 등급의 히어로, 화면 높이·스크롤 유도 큐
 
-**심각도:** `error` &nbsp; **검증:** check-html-structure.js
+**심각도:** `warn` &nbsp; **검증:** check-html-structure.js
+
+**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.
 
 > art-direction 표현 등급은 공공·업무 화면의 hero를 화면 1/2 이하로 두고, 화면 가득한 히어로 + 튀는 화살표는 AI 히어로 서명(AP-7)이다. 납품 페이지·boilerplate의 main을 본다(scripts/lib/page-rules.js). (1) hero-bleed가 2개 이상이거나 main의 첫 섹션(앞의 notice-bar는 건너뜀)이 아니면 오류 — 사이 변주는 section-media다. (2) infoux.json profile의 표현 등급이 utility(cms-admin)인데 첫 섹션이 hero-bleed·캐러셀이면 오류. (3) 도입부(첫 섹션·section--intro·hero-bleed·hero 클래스)와 그 자손에 (min-)h-screen·dvh·svh·lvh, 50vh를 넘는 h-[Nvh]·style height가 있으면 restrained·utility 오류, expressive 경고(프로필 없으면 경고). (4) 도입부의 animate-bounce, 화살표 글리프만 있거나 이름이 '스크롤·scroll·아래로'인 링크·버튼·span(펼침 토글 제외)은 오류. (5) 도입부 btn--primary 2개 이상은 경고(전환 CTA 1개). 렌더 높이 비율 판정은 하지 않는다.
 
@@ -446,9 +452,11 @@ HTML 마크업 작성 규칙이다.
 
 ---
 
-## R-43 — 카피 톤 — 번역투·2인칭 마케팅 문구 금지, 버튼은 '~하세요'가 아닌 동사형, 공공 화면 느낌표 금지
+## R-43 — 카피 톤(취향 — 알리기만 한다) — 번역투·2인칭 마케팅 문구, '~하세요'로 끝나는 버튼, 공공 화면 느낌표
 
-**심각도:** `error` &nbsp; **검증:** check-violations.js
+**심각도:** `warn` &nbsp; **검증:** check-violations.js
+
+**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.
 
 > '당신만의 여정을 시작하세요'·'새로운 차원을 경험하세요'·'지금 바로 무료로 시작' 같은 영어 마케팅 직역은 AI 카피의 서명이고, 한국어 공공·서비스 화면은 주어를 생략하거나 '이용자·주민'을 쓰며 합쇼체 사실 서술을 기본으로 한다(art-direction §8). KRDS 버튼 레이블은 실행될 기능을 예측할 수 있는 동사형('신청하기', '변경사항 저장') 또는 일반 작업 명사('닫기', '취소')다 — '신청하세요'·'쿠폰 받으세요'·'가입해 보세요'처럼 재촉하는 명령문은 버튼 이름이 아니다. 판정(scripts/lib/copy-rules.js, 어휘 contracts/copy-lexicon.json)은 텍스트 노드가 아니라 '문구 덩어리'(블록·제목·버튼 하나 아래 인라인 글을 이은 것, <br>은 공백)로 한다 — '<em>지금</em> 바로'처럼 강조로 쪼갠 문구도 잡고, '지금 바로 <strong>대피하십시오</strong>'처럼 강조가 섞인 정상 문장도 예외를 받는다. (1) 번역투 어휘는 제목·title·버튼·a.btn·role=button·도입부(section--intro·hero)·aria-label에서 오류, 본문과 이미지 대체 글(alt, img·role=img의 aria-label·title)에서 경고. (2) 버튼 이름 — aria-label과 보이는 글을 각각(아이콘 aria-hidden 제외, 끝의 →·›·~·! 같은 기호 제외) — 이 '-(으)세요·-십시오'로 끝나면 오류. 탭(role=tab)·목록 펼침 트리거(aria-haspopup=listbox·menu·tree·grid·true)·제목 안의 펼침 버튼(아코디언)은 제목 구실이라 보지 않는다. (3) 느낌표(전각 ！·‼·'~!'·'?!' 포함, '!='·'!important'는 아니다)는 사이트 유형(infoux.json profile)에 따라 — 공공서비스는 제목·버튼·도입부 오류·본문 경고, 공공기관·관리자는 경고, 일반사이트·커머스(또는 유형 미정)는 제목·버튼만 경고. '지금 바로가기' 링크와 '…하십시오'로 끝나는 공식 안내·재난 대피 문장(문장마다 본다)은 대상이 아니다. 인용(blockquote·q·cite)·코드·따옴표 안 인용(영어 아포스트로피는 따옴표가 아니다)·한글이 없는 외국어 조각도 대상이 아니다 — <html lang="en"> 보일러플레이트여도 한글 문구는 검사한다. 같은 제목·버튼의 aria-label과 보이는 글이 같은 문구면 한 번만 알린다. 바꿀 수 없는 공식 슬로건·행사명은 infoux.json copyAllow에 둔다(공백을 접어 비교하므로 <br>로 나눈 슬로건도 한 줄로 적는다). 마크다운은 html 펜스와 원시 HTML 블록만 보고 설명 문장(인라인 태그로 시작하는 문단 포함)은 보지 않는다.
 
@@ -475,6 +483,8 @@ HTML 마크업 작성 규칙이다.
 ## R-44 — 근거 없는 최상급·공공 화면의 성과 홍보 어조·대비 구문 표어와 해요체·경어 혼용을 경고한다
 
 **심각도:** `warn` &nbsp; **검증:** check-violations.js
+
+**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.
 
 > art-direction 카피 톤은 일반사이트 합쇼체 기본, 공공서비스 합쇼체 고정, 공공기관 성과 홍보 어조 금지, 커머스 근거 없는 최상급 금지다(infoUX 판단 — KRDS에는 문체 규정이 없어 경고로 둔다). 문구 덩어리 단위로 본다(scripts/lib/copy-rules.js, 사이트 문서 제외). (1) 혁신적·최고의·최상의·차별화된·압도적·독보적·완벽한·게임 체인저·새로운 경험/기준/차원·스마트한이 제목·도입부·캐러셀에 나오면 경고, 차세대·원스톱·최적의를 포함한 최상급이 페이지에 2회 이상이면 경고('최고의결기구'는 아니다). (2) 공공 프로필의 제목·도입부·캐러셀이 선도하는·도약·글로벌 리더/허브·세계 최고/일류·대한민국 대표·새로운 미래·비전 20XX·함께 만들어 가는이면 경고(청년도약계좌·글로벌허브도시·대한민국 대표 축제, h1이 비전·경영목표인 페이지는 제외). (3) 공공 프로필의 서술형 해요체(~어요·~예요·~네요·~죠, 문장 단위)는 경고 — '~세요'는 R-43, '~나요·~까요' 의문형과 버튼·링크의 한 단어 레이블은 제외. 그 밖의 프로필은 합쇼체와 해요체가 한 페이지에 각각 3문장 이상 섞이면 경고. (4) 모든 프로필의 제목·도입부·캐러셀에 대비 구문 표어(「~을 넘어,」「~을 넘어 ~로」「그 이상의」「단순한 ~가 아닌」)가 있으면 경고 — 해외·AI 표어(beyond·more than·not just)를 옮긴 2세대 문구 슬롭이다(taste-skill 등 반슬롭 지침, 2026-11-23 조사). 「넘어가는」처럼 붙은 동사, 본문 문장, 비전 페이지는 제외. 고유 문구는 copy-lexicon allow·infoux.json copyAllow로 뺀다.
 
@@ -592,6 +602,8 @@ HTML 마크업 작성 규칙이다.
 ## R-51 — 템플릿 장식 서명 — 제목 위 eyebrow, 순서가 아닌 01·02 장식 번호, 모든 섹션 등장 효과, 색 있는 굵은 옆선, 아이콘 타일 바로가기 반복은 경고
 
 **심각도:** `warn` &nbsp; **검증:** check-html-structure.js · check-violations.js
+
+**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.
 
 > 어떤 LLM이 만들어도 AI 템플릿 티가 나지 않게, 생성 페이지가 습관처럼 붙이는 장식을 기계로 짚는다. 출처는 Impeccable(pbakaus/impeccable, Apache 2.0)의 craft-floor 금지 목록과 Anthropic frontend-design 스킬이 꼽은 '생성 페이지의 흔한 서명'이다. 원칙은 셋이다 — 제목은 스스로 무게를 가져야 하고(그 위에 분류 꼬리표를 얹어 무게를 빌리지 않는다), 번호는 순서가 정보일 때만 쓰며, 등장 효과는 한 화면에 한 번 의도한 순간에만 둔다. 검출(scripts/lib/template-signature.js): (1) class 조각에 eyebrow·kicker·pretitle·suptitle이 든 요소(__overline 같은 변형 이름 포함 — Tailwind overline 유틸은 아니다), h2~h3 바로 앞 형제가 20자 이하 짧은 글만 든 p·span이고 class가 __label·__category로 끝나는 경우. 영문 대문자 eyebrow는 R-45도 따로 경고한다. (2) ol 밖에서 글이 01~09(뒤에 공백·끝·마침표)로 시작하는 요소와, class에 __index·__number·__num이 있고 글이 한두 자리 번호(1·01·12)인 요소 — 통계 수치(stat__number 1,234건)·전화번호(contact__number)·입력칸(input.form__number)처럼 번호가 아닌 것은 class만으로 걸지 않는다. ol·li 안, step-indicator·pagination·calendar 블록, 표 칸, time·code, 날짜 배지(time·datetime 안, __date·__day 블록의 일·월 숫자)는 뺀다. (3) main 안 section 3개 이상에 data-reveal·data-aos·data-animate 속성이나 reveal·fade-up·animate-on-scroll class가 있으면 문서당 1건 — 기능형 화면의 스크롤 진입 모션 자체는 R-22가 다룬다. (4) 링크·버튼 끝의 → ➜ » ▶ 화살표 글리프는 R-36이 이미 경고하므로 여기서 다시 보지 않는다. (5) CSS·<style>·class·style 속성의 border-left·border-right(inline-start·inline-end 포함) 폭 1px 초과 + 색 지정, 옆만 굵은 border-width 단축(0 0 0 4px) + 색, 번짐 없는 옆 inset 그림자(box-shadow: inset 4px 0 0 색), Tailwind border-l-2~8·border-l-[…]·border-r-*·border-s-*·border-e-*·[border-left:…]·shadow-[inset_4px_0_0_…] — 카드·목록·인용·알림에 흔한 강조선이다. 현재 위치 표시(.tab·.main-menu·.side-navigation·.breadcrumb·aria-current·--current), 입력 오류 표시(.form-field·.input·aria-invalid·--error), blockquote, 표 칸 구분선(td·th·.table), 투명색 옆선(border-transparent — 상태에서만 색이 켜지는 자리 잡기), 회전으로 그린 셰브런은 뺀다. (6) 아이콘 타일 바로가기 — 같은 부모(ul·div) 아래 형제 4개 이상이 각각 링크·버튼 하나이고, 그 첫 요소 자식이 아이콘 하나만 감싼 span·div(원·사각 배경 상자)이며 뒤에 글 레이블이 오는 구조면 문서당 1건. 한국 공공 메인의 전형 조립 서명이다(references/design-intelligence.md §7-1 B) — 글자를 키운 목록·대표 칸·색 띠·검색 결합(§6-2 Q1~Q4)을 먼저 비교하고, 의도한 선택이면 docs/design-plan.md에 이유를 적는다. header·footer·메뉴 블록(.main-menu·.mobile-menu·.tab)은 뺀다. 마크업 구조만 보므로 상자에 실제로 배경이 있는지, 타일이 같은 크기인지는 렌더 비평에서 확인한다. 오탐 위험이 있어 모두 경고이고, 의도한 표현이면 남겨도 된다. 마크업은 스니펫·플레이그라운드·납품 페이지에, CSS는 스타일 파일(docs.css 제외)과 스니펫 css 펜스에 쓴다.
 

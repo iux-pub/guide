@@ -186,7 +186,8 @@ test('lang 없는 <html>은 R-21 오류로 실패한다', () => {
   assert.match(result.stderr, /\[R-21\]/)
 })
 
-test('R-25: 동일 archetype 3연속 section은 오류다', () => {
+// R-25는 취향 규칙이다 — 알리기만 하고 막지 않는다(lib/rule-tier.js)
+test('R-25: 동일 archetype 3연속 section은 경고다(막지 않는다)', () => {
   const result = runCheck(`<!DOCTYPE html>
 <html lang="ko">
 <body>
@@ -201,7 +202,7 @@ test('R-25: 동일 archetype 3연속 section은 오류다', () => {
 </body>
 </html>`)
 
-  assert.equal(result.status, 2)
+  assert.equal(result.status, 0, result.stderr)
   assert.match(result.stderr, /\[R-25\]/)
   assert.match(result.stderr, /3연속/)
 })
@@ -225,7 +226,7 @@ test('R-25: archetype을 교차한 section 시퀀스는 통과한다', () => {
   assert.equal(result.status, 0, result.stderr)
 })
 
-test('R-25: 카드 안 카드 중첩은 오류다', () => {
+test('R-25: 카드 안 카드 중첩은 경고다(막지 않는다)', () => {
   const result = runCheck(`
 <article class="card">
   <div class="card__body">
@@ -235,7 +236,7 @@ test('R-25: 카드 안 카드 중첩은 오류다', () => {
   </div>
 </article>`)
 
-  assert.equal(result.status, 2)
+  assert.equal(result.status, 0, result.stderr)
   assert.match(result.stderr, /\[R-25\]/)
   assert.match(result.stderr, /중첩/)
 })
@@ -737,7 +738,7 @@ test('저장소의 AI 컨텍스트 마크업은 CSS에 있는 클래스만 쓴�
   assert.doesNotMatch(result.stderr, /\[R-29\]/)
 })
 
-test('R-25: li로 감싼 카드도 그리드로 센다(경고), -tile 블록 중첩은 오류', () => {
+test('R-25: li로 감싼 카드도 그리드로 센다(경고), -tile 블록 중첩도 경고', () => {
   const grid = label => `
     <section class="section section--list" aria-label="${label}">
       <div class="container">
@@ -762,7 +763,7 @@ test('R-25: li로 감싼 카드도 그리드로 센다(경고), -tile 블록 중
   assert.match(warned.stdout + warned.stderr, /카드 그리드 섹션이 2개 연속/)
 
   const nested = runCheck('<div class="feature-tile"><div class="promo-card">안</div></div>')
-  assert.equal(nested.status, 2)
+  assert.equal(nested.status, 0, nested.stderr)
   assert.match(nested.stderr, /\[R-25\].*중첩/)
 
   // modifier·element 토큰(list--card, foo__x-card)은 카드형이 아니다

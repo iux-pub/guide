@@ -1,6 +1,6 @@
 /**
  * 규칙 빌드 스크립트
- * rules.json → CLAUDE.md 규칙 섹션 + site/conventions/ 페이지 생성
+ * rules.json → AGENTS.md 규칙 섹션(오류로 막는 규칙만) + site/conventions/ 페이지 생성
  *
  * 사용법: node scripts/build-rules.js
  */
@@ -10,7 +10,6 @@ const path = require('path')
 
 const ROOT = path.resolve(__dirname, '..')
 const RULES_PATH = path.join(ROOT, 'rules.json')
-const CLAUDE_PATH = path.join(ROOT, 'CLAUDE.md')
 const AGENTS_PATH = path.join(ROOT, 'AGENTS.md')
 const CONVENTIONS_DIR = path.join(ROOT, 'site', 'conventions')
 
@@ -19,8 +18,6 @@ const { categories, rules } = JSON.parse(fs.readFileSync(RULES_PATH, 'utf-8'))
 // 심각도는 error·warn·info 세 값만 쓴다(검사기 lib의 결과 값과 같다). warning 같은 다른 표기는 빌드를 막는다 —
 // 모르는 값을 그대로 흘리면 문서의 표기가 갈라지고 MCP get_rules 심각도 필터가 규칙을 놓친다.
 const SEVERITY_LABEL = { error: '`error`', warn: '`warn`', info: '`info`' }
-const START = '<!-- RULES_START -->'
-const END = '<!-- RULES_END -->'
 const AGENTS_START = '<!-- AGENTS_RULES_START -->'
 const AGENTS_END = '<!-- AGENTS_RULES_END -->'
 
@@ -52,62 +49,26 @@ function codeBlock(examples, lang) {
   return '```' + lang + '\n' + lines.join('\n') + '\n```'
 }
 
-// ── 1. CLAUDE.md 규칙 섹션 생성 ────────────────────────────────────
-
-function buildClaudeSection() {
-  const lines = []
-
-  for (const cat of categories) {
-    const catRules = rulesByCategory(cat.id)
-    if (catRules.length === 0) continue
-    lines.push(`### ${cat.title}`)
-    for (const r of catRules) {
-      lines.push(`- ${r.id} ${severityBadge(r.severity)} — ${r.summary}`)
-    }
-    lines.push('')
-  }
-
-  return lines.join('\n').trimEnd()
-}
-
-function updateClaudeMd() {
-  const content = fs.readFileSync(CLAUDE_PATH, 'utf-8')
-  const si = content.indexOf(START)
-  const ei = content.indexOf(END)
-
-  if (si === -1 || ei === -1) {
-    console.log('  CLAUDE.md: RULES_START/RULES_END 마커 없음 — 건너뜀')
-    return
-  }
-
-  const section = buildClaudeSection()
-  const updated =
-    content.substring(0, si + START.length) +
-    '\n' + section + '\n' +
-    content.substring(ei)
-
-  fs.writeFileSync(CLAUDE_PATH, updated)
-  console.log('  CLAUDE.md 규칙 섹션 갱신 완료')
-}
-
-// ── 1b. AGENTS.md 규칙 섹션 생성 — 다중 LLM 호환 ──────────────────
+// ── 1. AGENTS.md 규칙 섹션 생성 — 모든 에이전트의 단일 계약(CLAUDE.md는 이 파일을 불러온다) ──────────────────
 
 function buildAgentsSection() {
-  // CLAUDE.md와 동일한 카테고리·규칙 구조. 시작 줄에 빌드 정보 코멘트.
+  // 항상 읽히는 문서에는 오류로 막는 규칙만 싣는다. 경고 규칙은 검사 출력과 get_rules·site/conventions에서 본다
+  const blocking = rules.filter(r => r.severity === 'error')
   const lines = []
   lines.push('')
   lines.push('> 본 섹션은 `rules.json`에서 자동 생성. `npm run build:rules`로 갱신.')
   lines.push('')
 
   for (const cat of categories) {
-    const catRules = rulesByCategory(cat.id)
+    const catRules = blocking.filter(r => r.category === cat.id)
     if (catRules.length === 0) continue
     lines.push(`### ${cat.title}`)
     for (const r of catRules) {
-      lines.push(`- **${r.id}** ${severityBadge(r.severity)} — ${r.summary}`)
+      lines.push(`- **${r.id}** — ${r.summary}`)
     }
     lines.push('')
   }
+  lines.push(`그 밖의 규칙 ${rules.length - blocking.length}개(경고·안내)는 여기 싣지 않는다 — 검사 출력에 나오면 판단해서 고치거나 둔다.`)
 
   return lines.join('\n').trimEnd()
 }
@@ -178,6 +139,10 @@ function buildConventionPage(cat) {
     const enforcementStr = (r.enforcement || []).join(' · ')
     lines.push(`**심각도:** ${severityBadge(r.severity)} &nbsp; **검증:** ${enforcementStr}`)
     lines.push('')
+    if (r.tier === 'taste') {
+      lines.push('**등급:** 취향 — 사람이 판단한다. 검사기는 경고로 알리기만 하고 작업·커밋·납품을 막지 않는다. 아래 근거의 「오류」는 검출 기준의 구분이다.')
+      lines.push('')
+    }
 
     if (r.rationale) {
       lines.push(`> ${r.rationale}`)
@@ -261,7 +226,6 @@ if (require.main === module) {
     process.exit(1)
   }
 
-  updateClaudeMd()
   updateAgentsMd()
 
   for (const cat of categories) {

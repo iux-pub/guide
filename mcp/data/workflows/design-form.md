@@ -4,7 +4,7 @@
 
 ## 구현 전 결정
 
-1. 폼의 목적과 제출 후 결과를 Task Contract의 `primaryTask`에 기록한다.
+1. 폼의 목적과 제출 후 결과를 한 문장으로 정한다.
 2. 필드 목록, 필수 여부, 입력 형식, 도움말, 오류 메시지를 정한다.
 3. 관련 필드는 `fieldset`과 `legend`로 그룹화한다.
 4. `references/html-semantics.md`의 form, select, check-radio 패턴을 선택한다.

@@ -23,9 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 「위반하면 즉시 작업 중단」 문구를 걷었다 — 오류는 고치고, 고칠 수 없을 때 알린다. `CONTRACT.md`·`forbidden-patterns.md`에서 취향 규칙을 금지 목록에서 경고 목록으로 옮겼다.
 - 메인·랜딩 바닥 교정은 오류만 고친다. 경고는 고치지 않고 「교정 기록」에 목록으로 남겨 사람 판정에 넘긴다(`design-intelligence.md` §1-4, `agent-workflow.json` v6).
 
+- 절차 조건 — Task Contract의 필수 항목을 여섯에서 둘(`profile`·`primaryTask`)로, 진행 조건을 열셋에서 넷으로 줄였다. `infoux.json`에 `profile`·`pageTypes`가 있으면 다시 적지 않는다. `reuse`·`tokens`·`pagePattern`·`designDials`는 스키마에 남지만 새로 적지 않는다. 「필수 판단이 비면 시작하지 않는다」는 「가정을 밝히고 진행한다」로 바꿨다.
+- 중단 조건 — 다섯에서 둘로 줄였다(`agent-workflow.json` v7): 외부 AI에 넣을 자료에 비공개 표시·개인정보가 있는데 발주처 승인이 확인되지 않을 때, 오류를 요구사항을 바꾸지 않고는 고칠 수 없을 때. 검사기가 이미 잡는 것(필수 ARIA R-16, 공공 식별자 R-46, 사람 판정 CT-04)은 사전 조건에서 뺐다.
+- 표현 등급·팔레트·섹션 리듬을 매 작업 먼저 받게 하던 단계를 서브·게시판·폼에서 필요할 때만 참고하는 것으로 바꿨다(워크플로 `art-direction` 단계, MCP 지시문 1번). `CONTRACT.md`의 사전 자가 점검 열 문항과 `design-page`의 「필수 항목이 채워진 뒤에만 구현」을 걷었다.
+
 ### Added
 
-- 디자인 기록 「재료」에 정보 등급(N²SF 기밀 C·민감 S·공개 O)·생성 도구·제외한 자료 줄, 「사람 판정」에 비교한 안·고른 안·디자이너 수정본·보존한 중간본 줄. 운영자·발주처 판정은 사람마다 따로 적고 마지막 「판정:」 줄을 납품 판정으로 읽는다. 절차 원본에 정보 등급 확인 단계와 중단 조건을 더했다.
+- 디자인 기록 「재료」에 정보 등급(N²SF 기밀 C·민감 S·공개 O)·생성 도구·제외한 자료 줄, 「사람 판정」에 비교한 안·고른 안·디자이너 수정본·보존한 중간본 줄. 운영자·발주처 판정은 사람마다 따로 적고 마지막 「판정:」 줄을 납품 판정으로 읽는다. 절차 원본에 정보 등급 확인 단계를 더했다.
 - 접근성 검사에 WCAG 2.2 표적 크기(2.5.8, axe `target-size`)를 켰다 — pa11y의 standard는 2.1 태그만 넘겨 따로 켰고, HTMLCS가 axe 규칙 이름을 받지 않아 러너를 나눴다. 자동 규칙이 없는 2.2 항목(2.4.11·2.5.7·3.2.6·3.3.7·3.3.8)은 `references/accessibility.md` §11과 `release-checklist.md` §2 수동 항목으로 넣었다.
 - README·MCP README·MCP 지시문에 비공식 표기 — 행정안전부·NIA의 KRDS 보증이 아니며 기준 원본은 krds.go.kr.
 

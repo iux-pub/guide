@@ -18,6 +18,8 @@ const plan = ({ drop, set = {}, extra = '' } = {}) => {
   return SECTIONS.filter(s => s !== drop).map(s => `## ${s}\n${body[s]}\n`).join('\n') + extra
 }
 const errors = (text, opts = { release: true }) => checkDesignPlan(text, opts).filter(f => f.severity === 'error')
+// 납품을 막는 것은 사람 판정 하나다 — 나머지는 경고로 알린다
+const warns = (text, opts = { release: true }) => checkDesignPlan(text, opts).filter(f => f.severity === 'warn')
 
 test('needsDesignPlan — pageTypes에 main이 있을 때만', () => {
   assert.equal(needsDesignPlan({ pageTypes: { 'index.html': 'main' } }), true)
@@ -30,21 +32,31 @@ test('네 칸과 사람 승인이 있으면 오류도 경고도 없다', () => {
   assert.deepEqual(checkDesignPlan(plan(), { release: true }), [])
 })
 
-test('칸이 빠지면 오류, 브리프·재료가 비면 오류', () => {
-  for (const s of SECTIONS) assert.ok(errors(plan({ drop: s })).some(f => f.message.includes(s)), s)
-  assert.ok(errors(plan({ set: { 브리프: '' } })).some(f => f.message.includes('브리프')))
-  assert.ok(errors(plan({ set: { 재료: '' } })).some(f => f.message.includes('재료')))
+test('사람 판정 칸이 빠지면 오류, 다른 칸이 빠지거나 브리프·재료가 비면 경고', () => {
+  assert.ok(errors(plan({ drop: '사람 판정' })).some(f => f.message.includes('사람 판정')))
+  for (const s of SECTIONS.filter(s => s !== '사람 판정')) {
+    assert.deepEqual(errors(plan({ drop: s })), [], s)
+    assert.ok(warns(plan({ drop: s })).some(f => f.message.includes(s)), s)
+  }
+  for (const s of ['브리프', '재료']) {
+    assert.deepEqual(errors(plan({ set: { [s]: '' } })), [], s)
+    assert.ok(warns(plan({ set: { [s]: '' } })).some(f => f.message.includes(s)), s)
+  }
 })
 
-test('재료에 정보 등급 줄이 없거나 비면 오류', () => {
+test('재료에 정보 등급 줄이 없거나 비면 경고 — 납품은 막지 않는다', () => {
   const noGrade = '- 콘텐츠: infoux.json contentSources\n- 사진: 이미지 자리'
-  assert.ok(errors(plan({ set: { 재료: noGrade } })).some(f => f.message.includes('정보 등급')))
-  assert.ok(errors(plan({ set: { 재료: noGrade + '\n- 정보 등급:' } })).some(f => f.message.includes('정보 등급')))
-  assert.deepEqual(errors(plan({ set: { 재료: noGrade + '\n- 정보 등급: 비공개 포함 — 발주처 승인 2026-12-01 홍보팀' } })), [])
+  for (const body of [noGrade, noGrade + '\n- 정보 등급:']) {
+    assert.deepEqual(errors(plan({ set: { 재료: body } })), [])
+    assert.ok(warns(plan({ set: { 재료: body } })).some(f => f.message.includes('정보 등급')))
+  }
+  assert.deepEqual(checkDesignPlan(plan({ set: { 재료: noGrade + '\n- 정보 등급: 민감(S) 포함 — 발주처 승인 2026-12-01 홍보팀' } }), { release: true }), [])
 })
 
-test('승인에는 디자이너 수정본 줄이 있어야 한다', () => {
-  assert.ok(errors(plan({ set: { '사람 판정': '판정: 승인 — 운영자, 「좋다」' } })).some(f => f.message.includes('디자이너 수정본')))
+test('승인인데 디자이너 수정본 줄이 없으면 경고 — 납품은 막지 않는다', () => {
+  const bare = plan({ set: { '사람 판정': '판정: 승인 — 운영자, 「좋다」' } })
+  assert.deepEqual(errors(bare), [])
+  assert.ok(warns(bare).some(f => f.message.includes('디자이너 수정본')))
   // 대기 중에는 아직 수정본을 묻지 않는다
   assert.deepEqual(checkDesignPlan(plan({ set: { '사람 판정': '판정: 대기 — 캡처 전달함' } }), { release: false }), [])
 })
@@ -76,10 +88,11 @@ test('개발 중에는 경고로 낮춘다', () => {
   assert.ok(found.length > 0 && found.every(f => f.severity === 'warn'))
 })
 
-test('자리값 — 남으면 오류, 코드 펜스·인라인 코드·HTML 태그 이름은 넘어간다', () => {
-  assert.ok(errors(plan({ extra: '\n대상: <대상>\n' })).some(f => f.message.includes('자리값')))
-  assert.deepEqual(errors(plan({ extra: '\n아이콘은 `<use href="assets/icons/sprite.svg#search">`로 그린다.\n' })), [])
-  assert.deepEqual(errors(plan({ extra: '\n```\n[ <표제> ]\n```\n' })), [])
+test('자리값 — 남으면 경고, 코드 펜스·인라인 코드·HTML 태그 이름은 넘어간다', () => {
+  assert.deepEqual(errors(plan({ extra: '\n대상: <대상>\n' })), [])
+  assert.ok(warns(plan({ extra: '\n대상: <대상>\n' })).some(f => f.message.includes('자리값')))
+  assert.deepEqual(checkDesignPlan(plan({ extra: '\n아이콘은 `<use href="assets/icons/sprite.svg#search">`로 그린다.\n' }), { release: true }), [])
+  assert.deepEqual(checkDesignPlan(plan({ extra: '\n```\n[ <표제> ]\n```\n' }), { release: true }), [])
 })
 
 test('checkDesignPlanFile — 메인이 있는데 파일이 없으면 납품 오류, 메인이 없으면 검사하지 않는다', () => {

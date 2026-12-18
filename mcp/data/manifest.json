@@ -29,8 +29,8 @@
     {
       "id": "design-plan",
       "file": "design-plan.md",
-      "chars": 1513,
-      "summary": "메인·랜딩 페이지를 만들 때 이 서식을 프로젝트의 `docs/design-plan.md`로 복사해 채운다. 절차는 `references/design-intelligence.md`가 정한다. 납품 검사(`npm run check:release`)는 메인 페이지가 있는 프로젝트에 이 ..."
+      "chars": 1515,
+      "summary": "메인·랜딩 페이지를 만들 때 이 서식을 프로젝트의 `docs/design-plan.md`로 복사해 채운다. 절차는 `references/design-intelligence.md`가 정한다. 납품 검사(`npm run check:release`)가 막는 것은 하나다 — 메인 페이지가..."
     },
     {
       "id": "exemplars",
